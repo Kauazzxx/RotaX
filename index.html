@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RotaX Entregas – Logística Inteligente</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header id="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-icon">⬡</span>
+      RotaX
+    </a>
+    <nav class="nav-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#rastreamento">Rastrear</a>
+      <a href="#como-funciona">Como Funciona</a>
+      <a href="#planos">Planos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#" class="btn-ghost">Entrar</a>
+      <a href="#" class="btn-primary">Criar Conta</a>
+    </div>
+    <button class="hamburger" id="menuToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#servicos">Serviços</a>
+    <a href="#rastreamento">Rastrear</a>
+    <a href="#como-funciona">Como Funciona</a>
+    <a href="#planos">Planos</a>
+    <a href="#contato">Contato</a>
+    <a href="#" class="btn-primary" style="margin-top:8px;text-align:center">Criar Conta</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <div class="badge-pill">🚚 Plataforma #1 em Logística Urbana</div>
+      <h1>Sua entrega, <br><span class="highlight">no ritmo certo.</span></h1>
+      <p class="hero-sub">Conectamos clientes, empresas e entregadores com tecnologia de rastreamento em tempo real, rotas otimizadas e suporte sempre disponível.</p>
+      <div class="hero-ctas">
+        <a href="#rastreamento" class="btn-primary btn-lg">Rastrear Agora</a>
+        <a href="#como-funciona" class="btn-outline btn-lg">Como Funciona</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>+120K</strong><span>Entregas/mês</span></div>
+        <div class="stat-sep"></div>
+        <div class="stat"><strong>98.4%</strong><span>Satisfação</span></div>
+        <div class="stat-sep"></div>
+        <div class="stat"><strong>45 min</strong><span>Entrega expressa</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="map-mockup">
+        <div class="map-bg"></div>
+        <div class="map-route"></div>
+        <div class="map-pin pin-a" title="Origem">A</div>
+        <div class="map-pin pin-b" title="Destino">B</div>
+        <div class="map-truck" id="truck">🚚</div>
+        <div class="map-card">
+          <div class="map-card-header">
+            <span class="status-dot"></span>
+            Em rota · 8 min
+          </div>
+          <div class="map-card-label">Pedido #RX-4821</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:68%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 40 C360 80 1080 0 1440 40 L1440 80 L0 80 Z" fill="#f0f4f8"/></svg>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="section bg-light" id="servicos">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">O que oferecemos</span>
+      <h2>Soluções para cada necessidade</h2>
+      <p>Do e-commerce ao corporativo, temos o serviço certo para o seu negócio.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon icon-orange">⚡</div>
+        <h3>Entrega Expressa</h3>
+        <p>Entrega em até 45 minutos dentro da região metropolitana. Ideal para itens urgentes.</p>
+        <ul class="service-list">
+          <li>✓ Rastreamento em tempo real</li>
+          <li>✓ Confirmação por foto</li>
+          <li>✓ Seguro incluído</li>
+        </ul>
+      </div>
+      <div class="service-card featured-card">
+        <div class="featured-tag">Mais Popular</div>
+        <div class="service-icon icon-blue">📦</div>
+        <h3>Entrega Agendada</h3>
+        <p>Escolha o dia e horário de preferência. Perfeito para e-commerces e lojas físicas.</p>
+        <ul class="service-list">
+          <li>✓ Agendamento flexível</li>
+          <li>✓ Notificações automáticas</li>
+          <li>✓ Re-tentativa gratuita</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon icon-green">🏢</div>
+        <h3>Corporativo</h3>
+        <p>Soluções white-label para empresas com alto volume. API integrada ao seu sistema.</p>
+        <ul class="service-list">
+          <li>✓ API REST dedicada</li>
+          <li>✓ Dashboard exclusivo</li>
+          <li>✓ Gerente de conta</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon icon-purple">🌙</div>
+        <h3>Entrega Noturna</h3>
+        <p>Operações das 18h às 23h para atender demandas fora do horário comercial.</p>
+        <ul class="service-list">
+          <li>✓ Entregadores verificados</li>
+          <li>✓ Suporte em tempo real</li>
+          <li>✓ Cobertura ampliada</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RASTREAMENTO -->
+<section class="section" id="rastreamento">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Rastreamento</span>
+      <h2>Onde está meu pedido?</h2>
+      <p>Insira o código de rastreamento e veja o status em tempo real.</p>
+    </div>
+    <div class="tracking-box">
+      <div class="tracking-input-row">
+        <input id="trackInput" type="text" placeholder="Ex: RX-4821 ou BR123456789" maxlength="30" />
+        <button class="btn-primary" onclick="rastrear()">Rastrear</button>
+      </div>
+      <div class="quick-codes">
+        <span>Tentar exemplo:</span>
+        <button class="code-tag" onclick="setCode('RX-4821')">RX-4821</button>
+        <button class="code-tag" onclick="setCode('RX-1003')">RX-1003</button>
+        <button class="code-tag" onclick="setCode('RX-7762')">RX-7762</button>
+      </div>
+      <div id="trackResult" class="track-result hidden"></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="section bg-light" id="como-funciona">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Passo a passo</span>
+      <h2>Como funciona a RotaX</h2>
+    </div>
+    <div class="steps-row">
+      <div class="step-item">
+        <div class="step-num">01</div>
+        <div class="step-icon">📋</div>
+        <h4>Faça o pedido</h4>
+        <p>Solicite a coleta pelo app, site ou API. Defina origem, destino e serviço desejado.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-item">
+        <div class="step-num">02</div>
+        <div class="step-icon">🏍️</div>
+        <h4>Coleta rápida</h4>
+        <p>Um entregador verificado é alocado em minutos e realiza a coleta no endereço indicado.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-item">
+        <div class="step-num">03</div>
+        <div class="step-icon">📍</div>
+        <h4>Acompanhe ao vivo</h4>
+        <p>Veja no mapa onde está seu pedido a cada momento, com atualizações automáticas.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-item">
+        <div class="step-num">04</div>
+        <div class="step-icon">✅</div>
+        <h4>Entregue!</h4>
+        <p>Receba confirmação por foto e avalie a entrega. Seu histórico fica salvo na plataforma.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="section" id="planos">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Planos</span>
+      <h2>Simples e transparente</h2>
+      <p>Sem taxas escondidas. Pague pelo que usar, ou assine um plano e economize.</p>
+    </div>
+    <div class="plans-toggle">
+      <button class="toggle-btn active" id="btnMensal" onclick="togglePlano('mensal')">Mensal</button>
+      <button class="toggle-btn" id="btnAnual" onclick="togglePlano('anual')">Anual <span class="save-badge">-20%</span></button>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <h4>Básico</h4>
+        <p class="plan-sub">Para iniciantes</p>
+        <div class="plan-price">
+          <span class="price-val" id="p1">R$ 0</span>
+          <span class="price-per">/mês</span>
+        </div>
+        <ul class="plan-features">
+          <li>✓ Até 20 entregas/mês</li>
+          <li>✓ Rastreamento básico</li>
+          <li>✓ Suporte por email</li>
+          <li class="off">✗ API de integração</li>
+          <li class="off">✗ Dashboard avançado</li>
+        </ul>
+        <a href="#" class="btn-outline full-btn">Começar Grátis</a>
+      </div>
+      <div class="plan-card plan-featured">
+        <div class="plan-badge">Mais Escolhido</div>
+        <h4>Profissional</h4>
+        <p class="plan-sub">Para negócios em crescimento</p>
+        <div class="plan-price">
+          <span class="price-val" id="p2">R$ 189</span>
+          <span class="price-per">/mês</span>
+        </div>
+        <ul class="plan-features">
+          <li>✓ Entregas ilimitadas</li>
+          <li>✓ Rastreamento em tempo real</li>
+          <li>✓ Suporte prioritário 24/7</li>
+          <li>✓ API REST completa</li>
+          <li class="off">✗ Dashboard white-label</li>
+        </ul>
+        <a href="#" class="btn-primary full-btn">Assinar Agora</a>
+      </div>
+      <div class="plan-card">
+        <h4>Empresarial</h4>
+        <p class="plan-sub">Para grandes volumes</p>
+        <div class="plan-price">
+          <span class="price-val" id="p3">R$ 590</span>
+          <span class="price-per">/mês</span>
+        </div>
+        <ul class="plan-features">
+          <li>✓ Volume ilimitado</li>
+          <li>✓ Rastreamento premium</li>
+          <li>✓ Gerente dedicado</li>
+          <li>✓ API + Webhooks</li>
+          <li>✓ Dashboard white-label</li>
+        </ul>
+        <a href="#" class="btn-outline full-btn">Falar com Vendas</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Depoimentos</span>
+      <h2>Quem usa, recomenda</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"A RotaX transformou nossa operação de e-commerce. Taxa de entrega no prazo subiu de 82% para 97% em 2 meses."</p>
+        <div class="reviewer">
+          <div class="avatar av-blue">MR</div>
+          <div>
+            <strong>Marina Rezende</strong>
+            <span>CEO · Loja Primavera</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Rastreamento em tempo real é incrível. Meus clientes adoram receber notificações automáticas. Suporte ótimo!"</p>
+        <div class="reviewer">
+          <div class="avatar av-orange">JN</div>
+          <div>
+            <strong>João Nunes</strong>
+            <span>Gerente · Farmácia Central</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★☆</div>
+        <p>"A API é muito bem documentada. Integrei no nosso sistema em menos de um dia. Recomendo para qualquer dev."</p>
+        <div class="reviewer">
+          <div class="avatar av-green">AS</div>
+          <div>
+            <strong>Ana Silva</strong>
+            <span>CTO · TechBox</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO / CTA -->
+<section class="section cta-section" id="contato">
+  <div class="container">
+    <div class="cta-box">
+      <div class="cta-text">
+        <h2>Pronto para entregar mais?</h2>
+        <p>Fale com nossa equipe e descubra a solução ideal para o seu negócio.</p>
+        <div class="contact-row">
+          <span>📞 (18) 3000-0000</span>
+          <span>✉️ contato@rotax.com.br</span>
+          <span>🕐 Seg–Sex 8h–20h</span>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="enviarContato(event)">
+        <input type="text" placeholder="Seu nome" id="cName" required />
+        <input type="email" placeholder="E-mail profissional" id="cEmail" required />
+        <select id="cAssunto">
+          <option value="">Assunto</option>
+          <option>Planos e Preços</option>
+          <option>Integração / API</option>
+          <option>Suporte técnico</option>
+          <option>Outros</option>
+        </select>
+        <textarea placeholder="Sua mensagem..." id="cMsg" rows="3"></textarea>
+        <button type="submit" class="btn-primary full-btn">Enviar Mensagem</button>
+        <div id="formFeedback" class="form-feedback hidden"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <div class="logo" style="color:#fff">⬡ RotaX</div>
+      <p>Logística inteligente para o Brasil moderno.</p>
+      <div class="social-row">
+        <a href="#" aria-label="Instagram">📸</a>
+        <a href="#" aria-label="LinkedIn">💼</a>
+        <a href="#" aria-label="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div>
+        <strong>Empresa</strong>
+        <a href="#">Sobre nós</a>
+        <a href="#">Carreiras</a>
+        <a href="#">Imprensa</a>
+      </div>
+      <div>
+        <strong>Produto</strong>
+        <a href="#">Serviços</a>
+        <a href="#">Planos</a>
+        <a href="#">API Docs</a>
+      </div>
+      <div>
+        <strong>Suporte</strong>
+        <a href="#">Central de Ajuda</a>
+        <a href="#">Status do Sistema</a>
+        <a href="#">Política de Privacidade</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 RotaX Entregas LTDA · CNPJ 00.000.000/0001-00 · Araçatuba – SP</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
