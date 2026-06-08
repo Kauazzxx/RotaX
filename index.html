@@ -4,306 +4,1371 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RotaX Entregas – Logística Inteligente</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS
+============================================================ */
+:root{
+  --blue:#0A4D8C;--blue-d:#063362;--blue-l:#e0efff;--blue-m:#b8d9f8;
+  --orange:#FFB703;--orange-d:#d99500;
+  --green:#16a34a;--green-l:#dcfce7;
+  --red:#dc2626;--red-l:#fee2e2;
+  --text:#0d1b2a;--text-2:#4a5568;--text-3:#94a3b8;
+  --bg:#ffffff;--bg-2:#f7f9fc;--bg-3:#eef2f8;
+  --border:#e2e8f0;--border-2:#cbd5e1;
+  --r:14px;--r-lg:22px;--r-xl:32px;
+  --sh: 0 2px 12px rgba(10,77,140,.07);
+  --sh-lg: 0 8px 40px rgba(10,77,140,.13);
+  --sh-xl: 0 20px 60px rgba(10,77,140,.18);
+  --nav-h:68px;
+  --ease:.25s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);line-height:1.65;overflow-x:hidden}
+h1,h2,h3,h4,h5,.logo,.num-big{font-family:'Syne',sans-serif}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+.container{width:92%;max-width:1200px;margin:0 auto}
+.section{padding:100px 0}
+.bg-2{background:var(--bg-2)}
+.bg-dark{background:var(--blue-d)}
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:15px;border:none;cursor:pointer;border-radius:var(--r);transition:all var(--ease);white-space:nowrap;text-decoration:none}
+.btn-primary{background:var(--blue);color:#fff;padding:13px 26px;box-shadow:0 4px 16px rgba(10,77,140,.3)}
+.btn-primary:hover{background:var(--blue-d);transform:translateY(-2px);box-shadow:0 8px 24px rgba(10,77,140,.35)}
+.btn-orange{background:var(--orange);color:#1a1200;padding:13px 26px;box-shadow:0 4px 16px rgba(255,183,3,.35)}
+.btn-orange:hover{background:var(--orange-d);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--blue);border:2px solid var(--blue);padding:11px 24px}
+.btn-outline:hover{background:var(--blue);color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--text-2);padding:10px 16px;border-radius:var(--r)}
+.btn-ghost:hover{background:var(--bg-2);color:var(--blue)}
+.btn-lg{padding:16px 34px;font-size:16px;border-radius:var(--r-lg)}
+.btn-sm{padding:8px 16px;font-size:13px}
+.btn-full{width:100%;justify-content:center}
+.btn-white{background:#fff;color:var(--blue);padding:13px 26px;box-shadow:var(--sh)}
+.btn-white:hover{background:var(--blue-l);transform:translateY(-2px)}
+
+/* ============================================================
+   NAVBAR
+============================================================ */
+#nav{position:fixed;top:0;left:0;right:0;z-index:999;height:var(--nav-h);transition:all var(--ease)}
+#nav.solid{background:rgba(255,255,255,.96);backdrop-filter:blur(20px);box-shadow:var(--sh)}
+.nav-inner{height:var(--nav-h);display:flex;align-items:center;gap:24px}
+.logo{font-size:22px;font-weight:800;color:var(--blue);display:flex;align-items:center;gap:8px;letter-spacing:-.5px}
+.logo-mark{width:34px;height:34px;background:var(--blue);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;flex-shrink:0}
+.nav-links{display:flex;gap:2px;flex:1;justify-content:center}
+.nav-links a{color:var(--text-2);font-size:14.5px;font-weight:500;padding:7px 13px;border-radius:9px;transition:all var(--ease)}
+.nav-links a:hover{color:var(--blue);background:var(--blue-l)}
+.nav-links a.active{color:var(--blue);background:var(--blue-l)}
+.nav-right{display:flex;gap:10px;align-items:center}
+.nav-badge{background:var(--orange);color:#1a1200;font-size:10px;font-weight:800;padding:2px 7px;border-radius:20px;margin-left:4px;font-family:'Syne',sans-serif}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:var(--ease)}
+.mob-menu{display:none;flex-direction:column;gap:2px;padding:10px 0 18px;border-top:1px solid var(--border);background:#fff}
+.mob-menu.open{display:flex}
+.mob-menu a{padding:11px 16px;font-weight:500;color:var(--text);border-radius:8px;margin:0 8px;transition:all var(--ease)}
+.mob-menu a:hover{background:var(--blue-l);color:var(--blue)}
+
+/* ============================================================
+   HERO
+============================================================ */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding-top:var(--nav-h)}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(145deg,#e6f0fb 0%,#f7f9fc 55%,#fff 100%);z-index:0}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:0}
+.orb1{width:600px;height:600px;background:rgba(10,77,140,.07);top:-150px;right:-100px}
+.orb2{width:400px;height:400px;background:rgba(255,183,3,.07);bottom:-100px;left:5%}
+.orb3{width:300px;height:300px;background:rgba(22,163,74,.05);top:30%;left:-80px}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;padding:60px 0 80px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--blue-l);color:var(--blue);padding:7px 16px;border-radius:30px;font-size:13px;font-weight:700;margin-bottom:22px;border:1px solid var(--blue-m)}
+.hero-tag-dot{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:blink 1.8s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-size:clamp(40px,4.5vw,64px);line-height:1.07;font-weight:800;letter-spacing:-2px;color:var(--text);margin-bottom:20px}
+.hero h1 .accent{color:var(--blue)}
+.hero h1 .accent-o{color:var(--orange)}
+.hero-desc{font-size:17.5px;color:var(--text-2);max-width:500px;margin-bottom:34px;line-height:1.7}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.hero-trust{display:flex;align-items:center;gap:16px}
+.trust-avatars{display:flex}
+.trust-avatars span{width:34px;height:34px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:'Syne',sans-serif;margin-left:-8px;first-child{margin-left:0}}
+.trust-avatars span:first-child{margin-left:0}
+.av1{background:#bfdbfe;color:#1d4ed8}
+.av2{background:#fde68a;color:#92400e}
+.av3{background:#bbf7d0;color:#065f46}
+.av4{background:#fecaca;color:#991b1b}
+.trust-text{font-size:13px;color:var(--text-2);line-height:1.4}
+.trust-text strong{display:block;color:var(--text);font-size:14px}
+
+/* hero visual */
+.hero-visual{position:relative;height:520px}
+.phone-frame{position:absolute;right:0;top:0;width:260px;background:#0d1b2a;border-radius:36px;padding:12px;box-shadow:var(--sh-xl);border:1px solid rgba(255,255,255,.1)}
+.phone-screen{background:#f7f9fc;border-radius:26px;overflow:hidden;height:480px;position:relative}
+.phone-statusbar{background:var(--blue-d);padding:8px 16px 6px;display:flex;justify-content:space-between;align-items:center}
+.phone-statusbar span{color:rgba(255,255,255,.7);font-size:11px;font-weight:600}
+.phone-app-header{background:var(--blue);padding:14px 16px 18px;color:#fff}
+.phone-app-header h5{font-size:14px;font-weight:700;margin-bottom:2px}
+.phone-app-header p{font-size:11px;opacity:.75}
+.phone-map{height:160px;background:linear-gradient(145deg,#dce8f2,#e9f2fb);position:relative;overflow:hidden}
+.pm-grid{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(10,77,140,.06) 0,rgba(10,77,140,.06) 1px,transparent 1px,transparent 38px),repeating-linear-gradient(90deg,rgba(10,77,140,.06) 0,rgba(10,77,140,.06) 1px,transparent 1px,transparent 48px)}
+.pm-road-h{position:absolute;top:50%;left:0;right:0;height:8px;background:rgba(255,255,255,.6);transform:translateY(-50%)}
+.pm-road-v{position:absolute;left:40%;top:0;bottom:0;width:8px;background:rgba(255,255,255,.6)}
+.pm-pin{position:absolute;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.pm-a{background:var(--blue);top:30%;left:25%}
+.pm-b{background:#16a34a;bottom:22%;right:22%}
+.pm-truck{position:absolute;font-size:18px;top:44%;left:50%;transform:translate(-50%,-50%);animation:pmove 4s ease-in-out infinite;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+@keyframes pmove{0%,100%{top:44%;left:46%}50%{top:36%;left:58%}}
+.phone-body{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.pb-row{display:flex;justify-content:space-between;align-items:center}
+.pb-label{font-size:10px;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.pb-val{font-size:12px;font-weight:700;color:var(--text)}
+.pb-badge{background:var(--green-l);color:var(--green);font-size:10px;font-weight:700;padding:3px 8px;border-radius:10px}
+.pb-badge-o{background:#fff7ed;color:#c2410c;font-size:10px;font-weight:700;padding:3px 8px;border-radius:10px}
+.pb-progress{height:4px;background:var(--border);border-radius:4px;overflow:hidden}
+.pb-fill{height:100%;background:var(--blue);border-radius:4px;width:72%;animation:pfill 3s ease-in-out infinite alternate}
+@keyframes pfill{from{width:40%}to{width:85%}}
+.pb-divider{height:1px;background:var(--border)}
+.pb-notif{display:flex;gap:8px;align-items:flex-start;background:var(--blue-l);border-radius:10px;padding:8px 10px}
+.pb-notif-icon{font-size:16px;flex-shrink:0}
+.pb-notif p{font-size:10.5px;color:var(--blue);font-weight:600;line-height:1.4}
+
+/* floating cards around phone */
+.float-card{position:absolute;background:#fff;border-radius:var(--r);box-shadow:var(--sh-lg);padding:12px 16px;border:1px solid var(--border);animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.fc1{top:30px;left:0;min-width:170px;animation-delay:0s}
+.fc2{bottom:90px;left:-20px;min-width:150px;animation-delay:1.2s}
+.fc3{top:200px;right:270px;min-width:140px;animation-delay:2s}
+.fc-label{font-size:10px;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:4px}
+.fc-val{font-size:20px;font-weight:800;font-family:'Syne',sans-serif;color:var(--text)}
+.fc-sub{font-size:11px;color:var(--green);font-weight:600;margin-top:2px}
+.fc-sub.down{color:var(--red)}
+.fc-icon{font-size:24px;margin-bottom:4px}
+.fc-row{display:flex;gap:6px;margin-top:6px}
+.fc-dot{width:8px;height:8px;border-radius:50%}
+
+/* hero wave */
+.hero-wave{position:relative;z-index:1;line-height:0;margin-top:-2px}
+.hero-wave svg{display:block;width:100%}
+
+/* ============================================================
+   MARQUEE / LOGOS
+============================================================ */
+.marquee-section{padding:32px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg);overflow:hidden}
+.marquee-label{text-align:center;font-size:12px;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:18px}
+.marquee-track{display:flex;gap:0;width:max-content;animation:marquee 28s linear infinite}
+.marquee-track:hover{animation-play-state:paused}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-item{display:flex;align-items:center;gap:10px;padding:0 36px;font-family:'Syne',sans-serif;font-weight:700;font-size:18px;color:var(--text-3);white-space:nowrap;transition:color var(--ease);cursor:default}
+.marquee-item:hover{color:var(--blue)}
+.marquee-item span{font-size:20px}
+
+/* ============================================================
+   SECTION HEADER
+============================================================ */
+.sec-tag{display:inline-block;background:var(--blue-l);color:var(--blue);font-size:11.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:14px}
+.sec-tag.orange{background:#fff7ed;color:#c2410c}
+.sec-tag.green{background:var(--green-l);color:var(--green)}
+.sec-h{font-size:clamp(30px,3vw,44px);font-weight:800;letter-spacing:-1px;margin-bottom:14px;line-height:1.1}
+.sec-p{color:var(--text-2);font-size:17px;max-width:560px;line-height:1.7}
+.sec-header{text-align:center;margin-bottom:60px}
+.sec-header .sec-p{margin:0 auto}
+
+/* ============================================================
+   STATS STRIP
+============================================================ */
+.stats-strip{background:var(--blue);padding:56px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat-item{text-align:center;padding:20px;position:relative}
+.stat-item+.stat-item::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);height:50%;width:1px;background:rgba(255,255,255,.15)}
+.stat-num{font-family:'Syne',sans-serif;font-size:46px;font-weight:800;color:#fff;line-height:1;margin-bottom:6px;letter-spacing:-1.5px}
+.stat-num span{font-size:28px;font-weight:700}
+.stat-label{font-size:13.5px;color:rgba(255,255,255,.65);font-weight:500}
+
+/* ============================================================
+   SERVICES
+============================================================ */
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.svc-card{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:32px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;transition:all var(--ease)}
+.svc-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--blue-l),transparent);opacity:0;transition:opacity var(--ease)}
+.svc-card:hover{border-color:var(--blue-m);transform:translateY(-4px);box-shadow:var(--sh-lg)}
+.svc-card:hover::before{opacity:.5}
+.svc-card.featured{border-color:var(--blue);border-width:2px;background:linear-gradient(145deg,var(--blue-l),#fff)}
+.svc-feat-badge{position:absolute;top:20px;right:20px;background:var(--blue);color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;font-family:'Syne',sans-serif}
+.svc-icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.si-o{background:#fff7ed} .si-b{background:var(--blue-l)} .si-g{background:var(--green-l)} .si-p{background:#ede9fe} .si-r{background:#fff1f2} .si-y{background:#fefce8}
+.svc-card h3{font-size:21px;font-weight:800;letter-spacing:-.3px}
+.svc-card p{color:var(--text-2);font-size:15px;line-height:1.6}
+.svc-ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.svc-ul li{font-size:14px;color:var(--text-2);display:flex;align-items:center;gap:8px}
+.svc-ul li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0}
+.svc-cta{margin-top:auto}
+
+/* ============================================================
+   TRACKING
+============================================================ */
+.track-wrap{max-width:760px;margin:0 auto}
+.track-box{background:#fff;border-radius:var(--r-xl);border:1.5px solid var(--border);box-shadow:var(--sh-xl);overflow:hidden}
+.track-top{background:var(--blue-d);padding:32px 36px}
+.track-top h3{font-size:20px;font-weight:800;color:#fff;margin-bottom:6px}
+.track-top p{font-size:14px;color:rgba(255,255,255,.65)}
+.track-input-row{display:flex;gap:10px;margin-top:18px}
+.track-input-row input{flex:1;padding:14px 18px;border-radius:10px;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.1);color:#fff;font-family:'DM Sans',sans-serif;font-size:15px;outline:none;transition:border-color var(--ease)}
+.track-input-row input::placeholder{color:rgba(255,255,255,.45)}
+.track-input-row input:focus{border-color:var(--orange)}
+.track-body{padding:28px 36px}
+.quick-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.quick-row span{font-size:13px;color:var(--text-3);font-weight:600}
+.qtag{background:var(--bg-2);border:1px solid var(--border);color:var(--blue);font-size:12.5px;font-weight:700;padding:5px 14px;border-radius:20px;cursor:pointer;transition:all var(--ease);font-family:'DM Sans',sans-serif}
+.qtag:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+#trackResult{display:none}
+#trackResult.show{display:block}
+.tr-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.tr-code{font-size:13px;color:var(--text-3)}
+.tr-code strong{color:var(--text);font-size:16px;font-weight:800;font-family:'Syne',sans-serif;display:block}
+.tr-badge{padding:6px 16px;border-radius:20px;font-size:13px;font-weight:700}
+.tb-blue{background:var(--blue-l);color:var(--blue)}
+.tb-green{background:var(--green-l);color:var(--green)}
+.tb-orange{background:#fff7ed;color:#c2410c}
+.tr-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.tr-meta-item{background:var(--bg-2);border-radius:12px;padding:14px 16px}
+.tr-meta-item label{font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:.6px;font-weight:600;display:block;margin-bottom:5px}
+.tr-meta-item span{font-size:13.5px;font-weight:700;color:var(--text)}
+.tr-courier{background:var(--bg-2);border-radius:12px;padding:14px 16px;margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.courier-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;font-family:'Syne',sans-serif;flex-shrink:0}
+.courier-info p{font-size:13px;color:var(--text-2)}
+.courier-info strong{font-size:14px;font-weight:700}
+.tr-timeline{display:flex;flex-direction:column}
+.tl-row{display:flex;gap:14px;padding-bottom:18px;position:relative}
+.tl-row:not(:last-child)::after{content:'';position:absolute;left:15px;top:32px;width:2px;height:calc(100% - 14px);background:var(--border)}
+.tl-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;z-index:1;flex-shrink:0}
+.tl-d{background:var(--blue);color:#fff} .tl-a{background:var(--orange);color:#1a1200;box-shadow:0 0 0 5px rgba(255,183,3,.2)} .tl-p{background:var(--bg-2);color:var(--text-3);border:2px solid var(--border)}
+.tl-text h5{font-size:14.5px;font-weight:700;margin-bottom:2px;padding-top:5px}
+.tl-text p{font-size:12.5px;color:var(--text-3)}
+
+/* ============================================================
+   HOW IT WORKS
+============================================================ */
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.how-card{background:var(--bg);border-radius:var(--r-lg);border:1.5px solid var(--border);padding:28px 24px;text-align:center;position:relative;transition:all var(--ease)}
+.how-card:hover{border-color:var(--blue-m);transform:translateY(-4px);box-shadow:var(--sh-lg)}
+.how-num{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:var(--blue-m);line-height:1;margin-bottom:8px}
+.how-icon{font-size:36px;margin-bottom:14px}
+.how-card h4{font-size:17px;font-weight:800;margin-bottom:8px}
+.how-card p{font-size:14px;color:var(--text-2);line-height:1.6}
+.how-connector{display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:24px;padding-top:60px}
+
+/* ============================================================
+   APP SHOWCASE
+============================================================ */
+.app-section{background:var(--blue-d);padding:100px 0;overflow:hidden}
+.app-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.app-text h2{color:#fff;margin-bottom:16px}
+.app-text .sec-tag{background:rgba(255,255,255,.1);color:rgba(255,255,255,.9)}
+.app-text p{color:rgba(255,255,255,.7);font-size:17px;margin-bottom:32px;line-height:1.7}
+.app-features{display:flex;flex-direction:column;gap:16px;margin-bottom:36px}
+.app-feat{display:flex;gap:14px;align-items:flex-start}
+.app-feat-icon{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.app-feat-text h5{color:#fff;font-size:15px;font-weight:700;margin-bottom:3px}
+.app-feat-text p{color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.5}
+.app-btns{display:flex;gap:12px;flex-wrap:wrap}
+.app-store-btn{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:#fff;padding:12px 20px;border-radius:12px;transition:all var(--ease)}
+.app-store-btn:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.app-store-btn .asb-icon{font-size:22px}
+.app-store-btn div .asb-small{font-size:10px;opacity:.7;display:block}
+.app-store-btn div .asb-name{font-size:15px;font-weight:700}
+.app-phones{position:relative;height:460px}
+.ap1{position:absolute;right:40px;top:0;width:200px;background:#0d1b2a;border-radius:30px;padding:10px;box-shadow:var(--sh-xl);border:1px solid rgba(255,255,255,.08);transform:rotate(4deg)}
+.ap2{position:absolute;left:0;top:40px;width:200px;background:#0d1b2a;border-radius:30px;padding:10px;box-shadow:var(--sh-xl);border:1px solid rgba(255,255,255,.08);transform:rotate(-3deg)}
+.ap-screen{border-radius:22px;overflow:hidden;background:#f7f9fc}
+.ap-header{background:var(--blue);padding:12px 14px;color:#fff}
+.ap-header p{font-size:9px;opacity:.7}
+.ap-header h6{font-size:12px;font-weight:700}
+.ap-body{padding:10px}
+.ap-row{display:flex;justify-content:space-between;margin-bottom:8px}
+.ap-stat{background:var(--bg-2);border-radius:8px;padding:8px 10px;flex:1;margin:3px}
+.ap-stat label{font-size:8px;color:var(--text-3);display:block;font-weight:600}
+.ap-stat span{font-size:14px;font-weight:800;font-family:'Syne',sans-serif;color:var(--text)}
+.ap-list-item{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)}
+.ap-list-item:last-child{border-bottom:none}
+.ap-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.ap-list-item p{font-size:10px;font-weight:600;color:var(--text)}
+.ap-list-item span{font-size:9px;color:var(--text-3);margin-left:auto}
+.ap-map{height:80px;background:linear-gradient(145deg,#dce8f2,#e9f2fb);border-radius:10px;position:relative;overflow:hidden;margin-top:8px}
+.ap-map-grid{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(10,77,140,.05) 0,rgba(10,77,140,.05) 1px,transparent 1px,transparent 28px),repeating-linear-gradient(90deg,rgba(10,77,140,.05) 0,rgba(10,77,140,.05) 1px,transparent 1px,transparent 32px)}
+.ap-map-truck{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:14px;animation:pmove 3s ease-in-out infinite}
+
+/* ============================================================
+   DASHBOARD PREVIEW
+============================================================ */
+.dash-section{padding:100px 0;overflow:hidden}
+.dash-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.dash-mockup{background:var(--bg-2);border-radius:var(--r-xl);border:1.5px solid var(--border);box-shadow:var(--sh-xl);overflow:hidden}
+.dash-bar{background:var(--text);padding:10px 18px;display:flex;align-items:center;gap:8px}
+.db-dot{width:10px;height:10px;border-radius:50%}
+.db-d1{background:#ff5f57} .db-d2{background:#febc2e} .db-d3{background:#28c840}
+.dash-bar span{font-size:11px;color:rgba(255,255,255,.4);margin-left:auto;font-family:monospace}
+.dash-content{display:grid;grid-template-columns:64px 1fr;height:320px}
+.dash-sidebar{background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:4px}
+.ds-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text-3);cursor:pointer;transition:all var(--ease)}
+.ds-icon.active{background:var(--blue-l);color:var(--blue)}
+.ds-icon:hover{background:var(--bg-2)}
+.dash-main{background:#fff;padding:14px}
+.dm-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.dm-card{background:var(--bg-2);border-radius:10px;padding:12px;border:1px solid var(--border)}
+.dm-card label{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-3);font-weight:600;display:block;margin-bottom:4px}
+.dm-card strong{font-size:18px;font-weight:800;font-family:'Syne',sans-serif;color:var(--text)}
+.dm-card span{font-size:10px;margin-left:4px}
+.dm-card span.up{color:var(--green)} .dm-card span.dn{color:var(--red)}
+.dm-chart-row{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-bottom:12px}
+.dm-chart-box{background:var(--bg-2);border-radius:10px;padding:12px;border:1px solid var(--border)}
+.dm-chart-box label{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-3);font-weight:600;display:block;margin-bottom:8px}
+.mini-bars{display:flex;align-items:flex-end;gap:4px;height:60px}
+.mini-bar{flex:1;border-radius:4px 4px 0 0;transition:all var(--ease)}
+.mini-bar:hover{opacity:.8}
+.donut-wrap{display:flex;justify-content:center;align-items:center;height:60px}
+.dm-list label{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-3);font-weight:600;display:block;margin-bottom:8px}
+.dm-list-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);font-size:11px}
+.dm-list-row:last-child{border-bottom:none}
+.dm-list-row span{color:var(--text-3)}
+.dm-list-row strong{color:var(--text);font-weight:700}
+.dm-status{padding:3px 8px;border-radius:8px;font-size:9px;font-weight:700}
+.st-g{background:var(--green-l);color:var(--green)} .st-b{background:var(--blue-l);color:var(--blue)} .st-o{background:#fff7ed;color:#c2410c}
+
+/* ============================================================
+   PLANS
+============================================================ */
+.plans-toggle-wrap{display:flex;justify-content:center;margin-bottom:40px}
+.plans-toggle{display:inline-flex;background:var(--bg-2);border:1.5px solid var(--border);border-radius:12px;padding:4px;gap:4px}
+.pt-btn{padding:9px 22px;font-family:'DM Sans',sans-serif;font-size:14.5px;font-weight:600;cursor:pointer;background:transparent;border:none;border-radius:9px;color:var(--text-2);transition:all var(--ease)}
+.pt-btn.active{background:#fff;color:var(--blue);box-shadow:var(--sh)}
+.save-pill{background:var(--green-l);color:var(--green);font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:4px}
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:980px;margin:0 auto}
+.plan-card{background:#fff;border-radius:var(--r-xl);border:1.5px solid var(--border);padding:32px;display:flex;flex-direction:column;gap:14px;position:relative;transition:all var(--ease)}
+.plan-card:hover{transform:translateY(-4px);box-shadow:var(--sh-xl)}
+.plan-card.popular{border-color:var(--blue);border-width:2px;background:linear-gradient(170deg,#e6f0fb,#fff)}
+.plan-popular-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:11.5px;font-weight:700;padding:5px 18px;border-radius:20px;white-space:nowrap;font-family:'Syne',sans-serif}
+.plan-icon{font-size:28px;margin-bottom:4px}
+.plan-name{font-size:22px;font-weight:800;letter-spacing:-.3px}
+.plan-sub{font-size:13.5px;color:var(--text-2)}
+.plan-price-wrap{margin:4px 0}
+.plan-price{font-family:'Syne',sans-serif;font-size:42px;font-weight:800;color:var(--blue);letter-spacing:-1.5px;line-height:1}
+.plan-price sup{font-size:20px;vertical-align:top;margin-top:8px}
+.plan-price span{font-size:14px;font-weight:500;color:var(--text-2);margin-left:2px}
+.plan-price-free{font-family:'Syne',sans-serif;font-size:42px;font-weight:800;color:var(--green);letter-spacing:-1.5px;line-height:1}
+.plan-ul{list-style:none;display:flex;flex-direction:column;gap:9px;flex:1;margin:8px 0}
+.plan-ul li{font-size:14.5px;display:flex;align-items:center;gap:10px}
+.plan-ul li .ck{width:20px;height:20px;border-radius:50%;background:var(--green-l);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.plan-ul li .xk{width:20px;height:20px;border-radius:50%;background:var(--bg-2);color:var(--text-3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.plan-ul li.off{color:var(--text-3)}
+
+/* ============================================================
+   TESTIMONIALS
+============================================================ */
+.testimonials-section{background:var(--bg-2);padding:100px 0;overflow:hidden}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rev-card{background:#fff;border-radius:var(--r-lg);border:1.5px solid var(--border);padding:28px;display:flex;flex-direction:column;gap:16px;transition:all var(--ease)}
+.rev-card:hover{transform:translateY(-4px);box-shadow:var(--sh-lg)}
+.rev-stars{display:flex;gap:3px}
+.rev-star{font-size:16px;color:var(--orange)}
+.rev-star.empty{color:var(--border)}
+.rev-text{font-size:15px;color:var(--text-2);line-height:1.65;flex:1}
+.rev-divider{height:1px;background:var(--border)}
+.rev-author{display:flex;align-items:center;gap:12px}
+.rev-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;flex-shrink:0}
+.rev-name{font-size:14.5px;font-weight:700;color:var(--text)}
+.rev-role{font-size:12.5px;color:var(--text-3)}
+
+/* ============================================================
+   FAQ
+============================================================ */
+.faq-wrap{max-width:740px;margin:0 auto}
+.faq-item{border:1.5px solid var(--border);border-radius:var(--r);margin-bottom:12px;overflow:hidden;transition:all var(--ease)}
+.faq-item.open{border-color:var(--blue-m);box-shadow:var(--sh)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;background:#fff;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:600;color:var(--text);text-align:left;transition:all var(--ease);gap:12px}
+.faq-q:hover{background:var(--bg-2)}
+.faq-item.open .faq-q{background:var(--blue-l);color:var(--blue)}
+.faq-chevron{font-size:18px;transition:transform var(--ease);flex-shrink:0;color:var(--text-3)}
+.faq-item.open .faq-chevron{transform:rotate(180deg);color:var(--blue)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease, padding .3s ease;background:#fff}
+.faq-a-inner{padding:0 24px 20px;font-size:15px;color:var(--text-2);line-height:1.7}
+.faq-item.open .faq-a{max-height:300px}
+
+/* ============================================================
+   CONTACT
+============================================================ */
+.contact-section{background:var(--blue-d);padding:100px 0}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact-text h2{color:#fff;margin-bottom:14px}
+.contact-text .sec-tag{background:rgba(255,255,255,.1);color:rgba(255,255,255,.85)}
+.contact-text p{color:rgba(255,255,255,.7);font-size:17px;margin-bottom:36px;line-height:1.7}
+.contact-infos{display:flex;flex-direction:column;gap:16px}
+.ci-item{display:flex;gap:14px;align-items:center}
+.ci-icon{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ci-text p{font-size:12px;color:rgba(255,255,255,.55);margin-bottom:2px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.ci-text strong{color:#fff;font-size:15px}
+.contact-form{background:rgba(255,255,255,.06);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,.12);border-radius:var(--r-xl);padding:32px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cf-field{display:flex;flex-direction:column;gap:6px}
+.cf-field.full{grid-column:1/-1}
+.cf-field label{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.5px}
+.cf-field input,.cf-field select,.cf-field textarea{width:100%;padding:13px 16px;border-radius:10px;border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;font-family:'DM Sans',sans-serif;font-size:15px;outline:none;transition:border-color var(--ease)}
+.cf-field input::placeholder,.cf-field textarea::placeholder{color:rgba(255,255,255,.35)}
+.cf-field select option{background:var(--blue-d);color:#fff}
+.cf-field input:focus,.cf-field select:focus,.cf-field textarea:focus{border-color:var(--orange)}
+.cf-field textarea{resize:vertical;min-height:100px}
+#cfFeedback{display:none;padding:10px 14px;border-radius:9px;font-size:14px;font-weight:600;margin-top:6px}
+#cfFeedback.ok{background:var(--green-l);color:var(--green);display:block}
+#cfFeedback.err{background:var(--red-l);color:var(--red);display:block}
+
+/* ============================================================
+   CALCULATOR
+============================================================ */
+.calc-section{padding:100px 0;background:var(--bg-3)}
+.calc-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;max-width:960px;margin:0 auto}
+.calc-box{background:#fff;border-radius:var(--r-xl);border:1.5px solid var(--border);padding:32px;box-shadow:var(--sh-lg)}
+.calc-field{margin-bottom:20px}
+.calc-field label{display:block;font-size:13px;font-weight:600;color:var(--text-2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.calc-field input,.calc-field select{width:100%;padding:12px 16px;border-radius:10px;border:1.5px solid var(--border);font-family:'DM Sans',sans-serif;font-size:15px;color:var(--text);outline:none;transition:border-color var(--ease)}
+.calc-field input:focus,.calc-field select:focus{border-color:var(--blue)}
+.calc-result{background:linear-gradient(135deg,var(--blue),var(--blue-d));border-radius:var(--r-lg);padding:28px;color:#fff;text-align:center}
+.cr-label{font-size:12px;opacity:.7;text-transform:uppercase;letter-spacing:.8px;font-weight:600;margin-bottom:8px}
+.cr-value{font-family:'Syne',sans-serif;font-size:52px;font-weight:800;letter-spacing:-2px;line-height:1;margin-bottom:4px}
+.cr-sub{font-size:13px;opacity:.65;margin-bottom:20px}
+.cr-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}
+.cr-det{background:rgba(255,255,255,.1);border-radius:10px;padding:12px 14px}
+.cr-det label{font-size:10px;opacity:.65;display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.cr-det span{font-size:16px;font-weight:700;font-family:'Syne',sans-serif}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer{background:#060d18;padding:72px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:48px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.07)}
+.footer-brand .logo{color:#fff;margin-bottom:14px;display:inline-flex}
+.footer-brand p{font-size:14.5px;color:rgba(255,255,255,.5);line-height:1.7;max-width:230px;margin-bottom:22px}
+.footer-socials{display:flex;gap:10px}
+.fs-btn{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:16px;transition:all var(--ease);color:#fff}
+.fs-btn:hover{background:rgba(255,255,255,.15);transform:translateY(-2px)}
+.footer-col h5{font-size:12px;color:rgba(255,255,255,.9);text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:18px}
+.footer-col a{display:block;font-size:14.5px;color:rgba(255,255,255,.45);margin-bottom:11px;transition:color var(--ease)}
+.footer-col a:hover{color:#fff}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:13px;color:rgba(255,255,255,.3);flex-wrap:wrap;gap:10px}
+.footer-badges{display:flex;gap:10px;flex-wrap:wrap}
+.fb-badge{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:4px 12px;border-radius:8px;font-size:11.5px;color:rgba(255,255,255,.5)}
+
+/* ============================================================
+   SCROLL REVEAL & MISC
+============================================================ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* toast */
+#toast{position:fixed;bottom:28px;right:28px;background:var(--text);color:#fff;padding:14px 20px;border-radius:var(--r);font-size:14px;font-weight:500;box-shadow:var(--sh-xl);transform:translateY(80px);opacity:0;transition:all .35s cubic-bezier(.4,0,.2,1);z-index:9999;max-width:300px}
+#toast.show{transform:translateY(0);opacity:1}
+
+/* back-to-top */
+#btt{position:fixed;bottom:28px;left:28px;width:44px;height:44px;border-radius:12px;background:var(--blue);color:#fff;border:none;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:var(--sh-lg);opacity:0;transform:translateY(20px);transition:all var(--ease);z-index:999}
+#btt.show{opacity:1;transform:translateY(0)}
+#btt:hover{background:var(--blue-d);transform:translateY(-2px)}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media(max-width:900px){
+  .nav-links,.nav-right{display:none}
+  .hamburger{display:flex}
+  .hero-inner{grid-template-columns:1fr;padding:40px 0 60px}
+  .hero-visual{display:none}
+  .services-grid{grid-template-columns:1fr}
+  .how-grid{grid-template-columns:1fr 1fr}
+  .how-connector{display:none}
+  .app-inner,.dash-inner{grid-template-columns:1fr}
+  .app-phones{height:300px}
+  .plans-grid{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .contact-inner,.calc-inner{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-item+.stat-item::before{display:none}
+  .tr-meta{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+  h1{font-size:36px}
+  .hero-ctas{flex-direction:column}
+  .btn-lg{padding:14px 24px;font-size:15px}
+  .how-grid{grid-template-columns:1fr}
+  .track-top,.track-body{padding:20px}
+  .track-input-row{flex-direction:column}
+  .cf-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .plans-grid{max-width:380px}
+  .cr-details{grid-template-columns:1fr}
+}
+
+/* ============================================================
+   TOP ANNOUNCEMENT BAR
+============================================================ */
+#topbar{background:linear-gradient(90deg,var(--blue-d),var(--blue));padding:10px 0;text-align:center;font-size:13.5px;color:#fff;position:relative;z-index:1000}
+#topbar a{color:var(--orange);font-weight:700;margin-left:6px;text-decoration:underline}
+#topbar-close{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(255,255,255,.6);font-size:18px;cursor:pointer;line-height:1;padding:4px}
+#topbar-close:hover{color:#fff}
+
+/* ============================================================
+   COVERAGE MAP SECTION
+============================================================ */
+.coverage-section{padding:100px 0;background:var(--bg)}
+.coverage-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.coverage-map-wrap{position:relative}
+.coverage-map{background:var(--bg-2);border-radius:var(--r-xl);border:1.5px solid var(--border);box-shadow:var(--sh-xl);overflow:hidden;aspect-ratio:4/3;position:relative}
+.cm-bg{position:absolute;inset:0;background:linear-gradient(145deg,#dce8f4,#eef4fb)}
+.cm-grid{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(10,77,140,.04) 0,rgba(10,77,140,.04) 1px,transparent 1px,transparent 48px),repeating-linear-gradient(90deg,rgba(10,77,140,.04) 0,rgba(10,77,140,.04) 1px,transparent 1px,transparent 56px)}
+.cm-roads{position:absolute;inset:0}
+.cm-road{position:absolute;background:rgba(255,255,255,.6);border-radius:2px}
+.cm-road.h{height:6px;left:0;right:0}
+.cm-road.v{width:6px;top:0;bottom:0}
+.cm-zone{position:absolute;border-radius:50%;background:rgba(10,77,140,.12);border:2px dashed rgba(10,77,140,.25);animation:zoneBreath 3s ease-in-out infinite}
+@keyframes zoneBreath{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.04);opacity:1}}
+.cm-city{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:default}
+.cm-pin{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:'Syne',sans-serif;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.25);position:relative;z-index:2;transition:transform var(--ease)}
+.cm-city:hover .cm-pin{transform:scale(1.2)}
+.cm-city-name{font-size:9px;font-weight:700;color:var(--text);background:rgba(255,255,255,.9);padding:2px 6px;border-radius:8px;white-space:nowrap;box-shadow:var(--sh)}
+.cm-legend{display:flex;gap:16px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.cm-leg-item{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-2);font-weight:500}
+.cm-leg-dot{width:10px;height:10px;border-radius:50%}
+.coverage-cities{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.city-pill{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--bg-2);border:1.5px solid var(--border);border-radius:12px;transition:all var(--ease);cursor:default}
+.city-pill:hover{border-color:var(--blue-m);background:var(--blue-l);transform:translateX(4px)}
+.cp-icon{font-size:18px}
+.cp-info strong{display:block;font-size:14px;font-weight:700}
+.cp-info span{font-size:12px;color:var(--text-3)}
+.cp-badge{margin-left:auto;font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px}
+.cp-ativo{background:var(--green-l);color:var(--green)}
+.cp-breve{background:#fff7ed;color:#c2410c}
+
+/* ============================================================
+   DRIVER RECRUITMENT
+============================================================ */
+.driver-section{background:linear-gradient(135deg,#0d2b4e 0%,#0A4D8C 100%);padding:100px 0;overflow:hidden;position:relative}
+.driver-section::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(255,183,3,.1) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+.driver-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:1}
+.driver-text .sec-tag{background:rgba(255,183,3,.15);color:var(--orange)}
+.driver-text h2{color:#fff;margin-bottom:16px}
+.driver-text p{color:rgba(255,255,255,.7);font-size:17px;margin-bottom:36px;line-height:1.7}
+.driver-perks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:36px}
+.perk-card{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);border-radius:var(--r-lg);padding:20px;transition:all var(--ease)}
+.perk-card:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+.perk-icon{font-size:28px;margin-bottom:10px}
+.perk-card h5{color:#fff;font-size:15px;font-weight:700;margin-bottom:4px}
+.perk-card p{color:rgba(255,255,255,.6);font-size:13px;line-height:1.5}
+.driver-form{background:rgba(255,255,255,.06);backdrop-filter:blur(12px);border:1.5px solid rgba(255,255,255,.12);border-radius:var(--r-xl);padding:32px}
+.driver-form h4{color:#fff;font-size:20px;font-weight:800;margin-bottom:6px}
+.driver-form p{color:rgba(255,255,255,.6);font-size:14px;margin-bottom:24px}
+.df-field{margin-bottom:16px}
+.df-field label{display:block;font-size:12px;font-weight:700;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.df-field input,.df-field select{width:100%;padding:12px 16px;border-radius:10px;border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;font-family:'DM Sans',sans-serif;font-size:14.5px;outline:none;transition:border-color var(--ease)}
+.df-field input::placeholder{color:rgba(255,255,255,.35)}
+.df-field select option{background:#0d2b4e;color:#fff}
+.df-field input:focus,.df-field select:focus{border-color:var(--orange)}
+#driverFeedback{display:none;margin-top:12px;padding:10px 14px;border-radius:9px;font-size:14px;font-weight:600}
+#driverFeedback.ok{background:var(--green-l);color:var(--green);display:block}
+
+/* ============================================================
+   BLOG / NOVIDADES
+============================================================ */
+.blog-section{padding:100px 0;background:var(--bg-2)}
+.blog-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:24px}
+.blog-card{background:#fff;border-radius:var(--r-lg);border:1.5px solid var(--border);overflow:hidden;transition:all var(--ease);display:flex;flex-direction:column}
+.blog-card:hover{transform:translateY(-4px);box-shadow:var(--sh-lg)}
+.blog-thumb{height:180px;display:flex;align-items:center;justify-content:center;font-size:56px;position:relative;overflow:hidden}
+.blog-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,.08))}
+.bt-blue{background:linear-gradient(135deg,var(--blue-l),var(--blue-m))}
+.bt-orange{background:linear-gradient(135deg,#fff7ed,#fde68a)}
+.bt-green{background:linear-gradient(135deg,var(--green-l),#a7f3d0)}
+.bt-purple{background:linear-gradient(135deg,#ede9fe,#ddd6fe)}
+.blog-tag-cat{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.9);color:var(--blue);font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;font-family:'Syne',sans-serif}
+.blog-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.blog-meta{display:flex;gap:12px;align-items:center}
+.blog-date{font-size:12px;color:var(--text-3);font-weight:500}
+.blog-read{font-size:12px;color:var(--text-3)}
+.blog-body h4{font-size:17px;font-weight:800;line-height:1.35;letter-spacing:-.2px}
+.blog-body p{font-size:14px;color:var(--text-2);line-height:1.6;flex:1}
+.blog-body .btn{margin-top:auto;align-self:flex-start;font-size:13px;padding:8px 16px}
+.blog-card.featured .blog-thumb{height:240px;font-size:72px}
+.blog-card.featured .blog-body h4{font-size:21px}
+
+/* ============================================================
+   COMPARISON TABLE
+============================================================ */
+.compare-section{padding:100px 0;background:var(--bg)}
+.compare-table-wrap{overflow-x:auto;border-radius:var(--r-xl);border:1.5px solid var(--border);box-shadow:var(--sh-xl);margin-top:8px}
+.compare-table{width:100%;border-collapse:collapse;font-size:14.5px}
+.compare-table th{padding:20px 24px;text-align:center;font-family:'Syne',sans-serif;font-weight:800;font-size:15px;background:var(--bg-2);border-bottom:2px solid var(--border)}
+.compare-table th:first-child{text-align:left;min-width:220px}
+.compare-table th.highlight-col{background:var(--blue-l);color:var(--blue);border-bottom:2px solid var(--blue-m)}
+.compare-table td{padding:16px 24px;text-align:center;border-bottom:1px solid var(--border);transition:background var(--ease)}
+.compare-table td:first-child{text-align:left;font-weight:600;color:var(--text)}
+.compare-table tr:hover td{background:var(--bg-2)}
+.compare-table tr:hover td.highlight-col-td{background:#d6eafe}
+.compare-table td.highlight-col-td{background:var(--blue-l)}
+.compare-table tr:last-child td{border-bottom:none}
+.ct-yes{color:var(--green);font-size:18px;font-weight:700}
+.ct-no{color:var(--text-3);font-size:18px}
+.ct-partial{color:var(--orange);font-size:13px;font-weight:600}
+.ct-header-logo{font-family:'Syne',sans-serif;font-weight:800}
+.ct-ours{color:var(--blue)}
+.ct-feat-tag{background:var(--orange);color:#1a1200;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;margin-left:6px;vertical-align:middle;font-family:'Syne',sans-serif}
+.compare-note{text-align:center;font-size:13px;color:var(--text-3);margin-top:14px}
+
+/* ============================================================
+   LIVE FEED (animação de entregas ao vivo)
+============================================================ */
+.live-section{padding:60px 0;background:var(--blue-d);overflow:hidden}
+.live-inner{display:flex;align-items:center;gap:28px}
+.live-label{white-space:nowrap;color:rgba(255,255,255,.7);font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#4ade80;animation:blink 1.4s infinite;flex-shrink:0}
+.live-feed{flex:1;overflow:hidden;position:relative;height:38px}
+.live-feed::before,.live-feed::after{content:'';position:absolute;top:0;bottom:0;width:60px;z-index:2;pointer-events:none}
+.live-feed::before{left:0;background:linear-gradient(to right,var(--blue-d),transparent)}
+.live-feed::after{right:0;background:linear-gradient(to left,var(--blue-d),transparent)}
+.live-track{display:flex;gap:28px;animation:liveFeed 22s linear infinite;width:max-content}
+.live-track:hover{animation-play-state:paused}
+@keyframes liveFeed{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.live-item{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.8);font-size:13px;white-space:nowrap}
+.live-item strong{color:#fff}
+.live-item-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);flex-shrink:0}
+
+/* ============================================================
+   RESPONSIVE ADDITIONS
+============================================================ */
+@media(max-width:900px){
+  .coverage-inner,.driver-inner{grid-template-columns:1fr}
+  .blog-grid{grid-template-columns:1fr}
+  .driver-perks{grid-template-columns:1fr 1fr}
+  .compare-table th,.compare-table td{padding:14px 16px;font-size:13px}
+  .coverage-cities{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+  .driver-perks{grid-template-columns:1fr}
+  .blog-grid{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
 
-<!-- NAVBAR -->
-<header id="navbar">
+<!-- ═══════════════ TOP BAR ═══════════════ -->
+<div id="topbar">
+  🎉 <strong>Novidade:</strong> Entrega Expressa agora disponível em Birigui e Penápolis!
+  <a href="#servicos">Ver serviços →</a>
+  <button id="topbar-close" onclick="document.getElementById('topbar').remove();document.getElementById('nav').style.top='0'" aria-label="Fechar">✕</button>
+</div>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<header id="nav">
   <div class="container nav-inner">
     <a href="#" class="logo">
-      <span class="logo-icon">⬡</span>
+      <div class="logo-mark">⬡</div>
       RotaX
     </a>
     <nav class="nav-links">
-      <a href="#servicos">Serviços</a>
-      <a href="#rastreamento">Rastrear</a>
-      <a href="#como-funciona">Como Funciona</a>
-      <a href="#planos">Planos</a>
-      <a href="#contato">Contato</a>
+      <a href="#servicos" class="nav-lk">Serviços</a>
+      <a href="#rastreamento" class="nav-lk">Rastrear</a>
+      <a href="#cobertura" class="nav-lk">Cobertura</a>
+      <a href="#planos" class="nav-lk">Planos</a>
+      <a href="#calculadora" class="nav-lk">Calcular Frete</a>
+      <a href="#entregador" class="nav-lk">Seja Entregador</a>
+      <a href="#faq" class="nav-lk">FAQ</a>
     </nav>
-    <div class="nav-actions">
-      <a href="#" class="btn-ghost">Entrar</a>
-      <a href="#" class="btn-primary">Criar Conta</a>
+    <div class="nav-right">
+      <a href="#" class="btn btn-ghost">Entrar</a>
+      <a href="#" class="btn btn-primary">Criar Conta <span class="nav-badge">Grátis</span></a>
     </div>
-    <button class="hamburger" id="menuToggle" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="hamburger" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
-  <div class="mobile-menu" id="mobileMenu">
+  <div class="mob-menu" id="mobMenu">
     <a href="#servicos">Serviços</a>
     <a href="#rastreamento">Rastrear</a>
-    <a href="#como-funciona">Como Funciona</a>
+    <a href="#cobertura">Cobertura</a>
     <a href="#planos">Planos</a>
-    <a href="#contato">Contato</a>
-    <a href="#" class="btn-primary" style="margin-top:8px;text-align:center">Criar Conta</a>
+    <a href="#calculadora">Calcular Frete</a>
+    <a href="#comparativo">Comparativo</a>
+    <a href="#entregador">Seja Entregador</a>
+    <a href="#blog">Blog</a>
+    <a href="#faq">FAQ</a>
+    <a href="#" class="btn btn-primary btn-full" style="margin:8px 10px 0">Criar Conta Grátis</a>
   </div>
 </header>
 
-<!-- HERO -->
+<!-- ═══════════════ HERO ═══════════════ -->
 <section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
   <div class="container hero-inner">
     <div class="hero-content">
-      <div class="badge-pill">🚚 Plataforma #1 em Logística Urbana</div>
-      <h1>Sua entrega, <br><span class="highlight">no ritmo certo.</span></h1>
-      <p class="hero-sub">Conectamos clientes, empresas e entregadores com tecnologia de rastreamento em tempo real, rotas otimizadas e suporte sempre disponível.</p>
-      <div class="hero-ctas">
-        <a href="#rastreamento" class="btn-primary btn-lg">Rastrear Agora</a>
-        <a href="#como-funciona" class="btn-outline btn-lg">Como Funciona</a>
+      <div class="hero-tag">
+        <span class="hero-tag-dot"></span>
+        Plataforma #1 em Logística Urbana no Brasil
       </div>
-      <div class="hero-stats">
-        <div class="stat"><strong>+120K</strong><span>Entregas/mês</span></div>
-        <div class="stat-sep"></div>
-        <div class="stat"><strong>98.4%</strong><span>Satisfação</span></div>
-        <div class="stat-sep"></div>
-        <div class="stat"><strong>45 min</strong><span>Entrega expressa</span></div>
+      <h1>Entregue mais.<br><span class="accent">Rastreie</span> tudo.<br><span class="accent-o">Cresça</span> rápido.</h1>
+      <p class="hero-desc">A RotaX conecta sua empresa a milhares de entregadores verificados, com rastreamento em tempo real, rotas otimizadas por IA e integração simples via API.</p>
+      <div class="hero-ctas">
+        <a href="#rastreamento" class="btn btn-primary btn-lg">🔍 Rastrear Pedido</a>
+        <a href="#calculadora" class="btn btn-outline btn-lg">Calcular Frete</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-avatars">
+          <span class="av1">MR</span>
+          <span class="av2">JN</span>
+          <span class="av3">AS</span>
+          <span class="av4">PL</span>
+        </div>
+        <div class="trust-text">
+          <strong>+4.200 empresas confiam</strong>
+          ⭐⭐⭐⭐⭐ 4.9/5 de média
+        </div>
       </div>
     </div>
+
     <div class="hero-visual">
-      <div class="map-mockup">
-        <div class="map-bg"></div>
-        <div class="map-route"></div>
-        <div class="map-pin pin-a" title="Origem">A</div>
-        <div class="map-pin pin-b" title="Destino">B</div>
-        <div class="map-truck" id="truck">🚚</div>
-        <div class="map-card">
-          <div class="map-card-header">
-            <span class="status-dot"></span>
-            Em rota · 8 min
+      <!-- Phone mockup -->
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-statusbar">
+            <span>9:41</span>
+            <span>📶 🔋</span>
           </div>
-          <div class="map-card-label">Pedido #RX-4821</div>
-          <div class="progress-bar"><div class="progress-fill" style="width:68%"></div></div>
+          <div class="phone-app-header">
+            <p>Bem-vindo de volta 👋</p>
+            <h5>RotaX · Painel do Lojista</h5>
+          </div>
+          <div class="phone-map">
+            <div class="pm-grid"></div>
+            <div class="pm-road-h"></div>
+            <div class="pm-road-v"></div>
+            <div class="pm-pin pm-a">A</div>
+            <div class="pm-pin pm-b">B</div>
+            <div class="pm-truck">🚚</div>
+          </div>
+          <div class="phone-body">
+            <div class="pb-row">
+              <span class="pb-label">Status</span>
+              <span class="pb-badge">● Em rota</span>
+            </div>
+            <div class="pb-row">
+              <span class="pb-label">Pedido #RX-4821</span>
+              <span style="font-size:11px;font-weight:700;color:var(--blue)">ETA: 8 min</span>
+            </div>
+            <div class="pb-progress"><div class="pb-fill"></div></div>
+            <div class="pb-divider"></div>
+            <div class="pb-row">
+              <span class="pb-label">Hoje</span>
+              <span style="font-size:12px;font-weight:700;color:var(--text)">24 entregas</span>
+            </div>
+            <div class="pb-notif">
+              <div class="pb-notif-icon">📦</div>
+              <p>Pedido #RX-4821 foi coletado e está a caminho!</p>
+            </div>
+          </div>
         </div>
+      </div>
+
+      <!-- Floating cards -->
+      <div class="float-card fc1">
+        <div class="fc-label">Entregas hoje</div>
+        <div class="fc-val">1.284</div>
+        <div class="fc-sub">↑ +18% vs ontem</div>
+      </div>
+      <div class="float-card fc2">
+        <div class="fc-icon">🏆</div>
+        <div class="fc-label">Satisfação</div>
+        <div class="fc-val">98.4%</div>
+      </div>
+      <div class="float-card fc3">
+        <div class="fc-label">Tempo médio</div>
+        <div class="fc-val">42<span style="font-size:14px;font-weight:400;color:var(--text-2)">min</span></div>
+        <div class="fc-sub down">↓ -3 min esse mês</div>
       </div>
     </div>
   </div>
   <div class="hero-wave">
-    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 40 C360 80 1080 0 1440 40 L1440 80 L0 80 Z" fill="#f0f4f8"/></svg>
+    <svg viewBox="0 0 1440 90" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 45 C360 90 1080 0 1440 45 L1440 90 L0 90 Z" fill="#f7f9fc"/></svg>
   </div>
 </section>
 
-<!-- SERVIÇOS -->
-<section class="section bg-light" id="servicos">
+<!-- ═══════════════ MARQUEE ═══════════════ -->
+<div class="marquee-section">
+  <p class="marquee-label">Empresas que confiam na RotaX</p>
+  <div class="marquee-track" id="marquee">
+    <div class="marquee-item"><span>🛒</span>MercadoShop</div>
+    <div class="marquee-item"><span>💊</span>FarmaTech</div>
+    <div class="marquee-item"><span>🍕</span>PedidoRápido</div>
+    <div class="marquee-item"><span>🏬</span>LojasNorte</div>
+    <div class="marquee-item"><span>📱</span>TechBox</div>
+    <div class="marquee-item"><span>🌿</span>NaturalShop</div>
+    <div class="marquee-item"><span>🎯</span>MaxVendas</div>
+    <div class="marquee-item"><span>🚗</span>AutoPeças+</div>
+    <div class="marquee-item"><span>👗</span>Modavale</div>
+    <div class="marquee-item"><span>🏥</span>CentroMed</div>
+    <div class="marquee-item"><span>🛒</span>MercadoShop</div>
+    <div class="marquee-item"><span>💊</span>FarmaTech</div>
+    <div class="marquee-item"><span>🍕</span>PedidoRápido</div>
+    <div class="marquee-item"><span>🏬</span>LojasNorte</div>
+    <div class="marquee-item"><span>📱</span>TechBox</div>
+    <div class="marquee-item"><span>🌿</span>NaturalShop</div>
+    <div class="marquee-item"><span>🎯</span>MaxVendas</div>
+    <div class="marquee-item"><span>🚗</span>AutoPeças+</div>
+    <div class="marquee-item"><span>👗</span>Modavale</div>
+    <div class="marquee-item"><span>🏥</span>CentroMed</div>
+  </div>
+</div>
+
+<!-- ═══════════════ STATS ═══════════════ -->
+<div class="stats-strip">
+  <div class="container stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-num"><span id="s1">0</span><span style="font-size:28px">K+</span></div>
+      <div class="stat-label">Entregas realizadas este mês</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-num"><span id="s2">0</span><span style="font-size:28px">K+</span></div>
+      <div class="stat-label">Entregadores parceiros ativos</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-num"><span id="s3">0</span><span style="font-size:28px">%</span></div>
+      <div class="stat-label">Índice de satisfação dos clientes</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <div class="stat-num"><span id="s4">0</span><span style="font-size:28px">min</span></div>
+      <div class="stat-label">Tempo médio de entrega expressa</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SERVIÇOS ═══════════════ -->
+<section class="section bg-2" id="servicos">
   <div class="container">
-    <div class="section-header">
-      <span class="section-tag">O que oferecemos</span>
-      <h2>Soluções para cada necessidade</h2>
-      <p>Do e-commerce ao corporativo, temos o serviço certo para o seu negócio.</p>
+    <div class="sec-header reveal">
+      <span class="sec-tag">O que oferecemos</span>
+      <h2 class="sec-h">Soluções completas de logística</h2>
+      <p class="sec-p">Do e-commerce ao corporativo, temos o serviço perfeito para o seu volume e necessidade.</p>
     </div>
     <div class="services-grid">
-      <div class="service-card">
-        <div class="service-icon icon-orange">⚡</div>
+      <div class="svc-card reveal reveal-delay-1">
+        <div class="svc-icon si-o">⚡</div>
         <h3>Entrega Expressa</h3>
-        <p>Entrega em até 45 minutos dentro da região metropolitana. Ideal para itens urgentes.</p>
-        <ul class="service-list">
-          <li>✓ Rastreamento em tempo real</li>
-          <li>✓ Confirmação por foto</li>
-          <li>✓ Seguro incluído</li>
+        <p>Coleta e entrega em até 45 minutos dentro da região metropolitana. Para itens urgentes com total rastreabilidade.</p>
+        <ul class="svc-ul">
+          <li>Rastreamento em tempo real via GPS</li>
+          <li>Confirmação por foto com timestamp</li>
+          <li>Seguro de até R$500 incluído</li>
+          <li>Notificações automáticas por WhatsApp</li>
         </ul>
+        <a href="#" class="btn btn-outline svc-cta">Saiba mais →</a>
       </div>
-      <div class="service-card featured-card">
-        <div class="featured-tag">Mais Popular</div>
-        <div class="service-icon icon-blue">📦</div>
+
+      <div class="svc-card featured reveal reveal-delay-2">
+        <div class="svc-feat-badge">⭐ Mais Popular</div>
+        <div class="svc-icon si-b">📦</div>
         <h3>Entrega Agendada</h3>
-        <p>Escolha o dia e horário de preferência. Perfeito para e-commerces e lojas físicas.</p>
-        <ul class="service-list">
-          <li>✓ Agendamento flexível</li>
-          <li>✓ Notificações automáticas</li>
-          <li>✓ Re-tentativa gratuita</li>
+        <p>Escolha o dia e horário de preferência. Ideal para e-commerces e lojas físicas que precisam de previsibilidade.</p>
+        <ul class="svc-ul">
+          <li>Agendamento com até 7 dias de antecedência</li>
+          <li>Janelas de entrega de 1h ou 2h</li>
+          <li>Re-tentativa automática sem custo extra</li>
+          <li>Integração com Shopify, WooCommerce, VTEX</li>
         </ul>
+        <a href="#" class="btn btn-primary svc-cta">Começar agora →</a>
       </div>
-      <div class="service-card">
-        <div class="service-icon icon-green">🏢</div>
-        <h3>Corporativo</h3>
-        <p>Soluções white-label para empresas com alto volume. API integrada ao seu sistema.</p>
-        <ul class="service-list">
-          <li>✓ API REST dedicada</li>
-          <li>✓ Dashboard exclusivo</li>
-          <li>✓ Gerente de conta</li>
+
+      <div class="svc-card reveal reveal-delay-1">
+        <div class="svc-icon si-g">🏢</div>
+        <h3>Corporativo & API</h3>
+        <p>Solução white-label para empresas com alto volume de entregas. Integre ao seu ERP em horas, não meses.</p>
+        <ul class="svc-ul">
+          <li>API REST + Webhooks documentada</li>
+          <li>Dashboard exclusivo com relatórios BI</li>
+          <li>SLA contratual e gerente dedicado</li>
+          <li>Volume mínimo: 300 entregas/mês</li>
         </ul>
+        <a href="#" class="btn btn-outline svc-cta">Falar com vendas →</a>
       </div>
-      <div class="service-card">
-        <div class="service-icon icon-purple">🌙</div>
+
+      <div class="svc-card reveal reveal-delay-2">
+        <div class="svc-icon si-p">🌙</div>
         <h3>Entrega Noturna</h3>
-        <p>Operações das 18h às 23h para atender demandas fora do horário comercial.</p>
-        <ul class="service-list">
-          <li>✓ Entregadores verificados</li>
-          <li>✓ Suporte em tempo real</li>
-          <li>✓ Cobertura ampliada</li>
+        <p>Operações das 18h às 23h. Para farmácias, restaurantes e negócios que precisam de logística fora do horário comercial.</p>
+        <ul class="svc-ul">
+          <li>Entregadores verificados e treinados</li>
+          <li>Cobertura em toda a região metropolitana</li>
+          <li>Suporte humano disponível no período</li>
+          <li>Combina com delivery e urgências médicas</li>
         </ul>
+        <a href="#" class="btn btn-outline svc-cta">Saiba mais →</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- RASTREAMENTO -->
+<!-- ═══════════════ RASTREAMENTO ═══════════════ -->
 <section class="section" id="rastreamento">
   <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Rastreamento</span>
-      <h2>Onde está meu pedido?</h2>
-      <p>Insira o código de rastreamento e veja o status em tempo real.</p>
+    <div class="sec-header reveal">
+      <span class="sec-tag orange">Rastreamento em tempo real</span>
+      <h2 class="sec-h">Onde está o meu pedido?</h2>
+      <p class="sec-p">Insira o código e acompanhe cada etapa da entrega com precisão.</p>
     </div>
-    <div class="tracking-box">
-      <div class="tracking-input-row">
-        <input id="trackInput" type="text" placeholder="Ex: RX-4821 ou BR123456789" maxlength="30" />
-        <button class="btn-primary" onclick="rastrear()">Rastrear</button>
+    <div class="track-wrap reveal">
+      <div class="track-box">
+        <div class="track-top">
+          <h3>🔍 Rastrear Entrega</h3>
+          <p>Digite o código que você recebeu por e-mail ou WhatsApp</p>
+          <div class="track-input-row">
+            <input id="trackInput" type="text" placeholder="Ex: RX-4821 · RX-1003 · RX-7762" maxlength="30" />
+            <button class="btn btn-orange" onclick="rastrear()">Rastrear</button>
+          </div>
+        </div>
+        <div class="track-body">
+          <div class="quick-row">
+            <span>Exemplos:</span>
+            <button class="qtag" onclick="setCode('RX-4821')">RX-4821 (em rota)</button>
+            <button class="qtag" onclick="setCode('RX-1003')">RX-1003 (entregue)</button>
+            <button class="qtag" onclick="setCode('RX-7762')">RX-7762 (coletado)</button>
+            <button class="qtag" onclick="setCode('RX-9900')">RX-9900 (saiu para entrega)</button>
+          </div>
+          <div id="trackResult"></div>
+        </div>
       </div>
-      <div class="quick-codes">
-        <span>Tentar exemplo:</span>
-        <button class="code-tag" onclick="setCode('RX-4821')">RX-4821</button>
-        <button class="code-tag" onclick="setCode('RX-1003')">RX-1003</button>
-        <button class="code-tag" onclick="setCode('RX-7762')">RX-7762</button>
-      </div>
-      <div id="trackResult" class="track-result hidden"></div>
     </div>
   </div>
 </section>
 
-<!-- COMO FUNCIONA -->
-<section class="section bg-light" id="como-funciona">
+<!-- ═══════════════ COMO FUNCIONA ═══════════════ -->
+<section class="section bg-2" id="como-funciona">
   <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Passo a passo</span>
-      <h2>Como funciona a RotaX</h2>
+    <div class="sec-header reveal">
+      <span class="sec-tag">Passo a passo</span>
+      <h2 class="sec-h">Como funciona a RotaX</h2>
+      <p class="sec-p">Do pedido à entrega, tudo acontece de forma automática e transparente.</p>
     </div>
-    <div class="steps-row">
-      <div class="step-item">
-        <div class="step-num">01</div>
-        <div class="step-icon">📋</div>
+    <div class="how-grid">
+      <div class="how-card reveal reveal-delay-1">
+        <div class="how-num">01</div>
+        <div class="how-icon">📋</div>
         <h4>Faça o pedido</h4>
-        <p>Solicite a coleta pelo app, site ou API. Defina origem, destino e serviço desejado.</p>
+        <p>Solicite pelo app, site ou API. Configure origem, destino, peso e tipo de entrega em segundos.</p>
       </div>
-      <div class="step-arrow">→</div>
-      <div class="step-item">
-        <div class="step-num">02</div>
-        <div class="step-icon">🏍️</div>
-        <h4>Coleta rápida</h4>
-        <p>Um entregador verificado é alocado em minutos e realiza a coleta no endereço indicado.</p>
+      <div class="how-card reveal reveal-delay-2">
+        <div class="how-num">02</div>
+        <div class="how-icon">🤖</div>
+        <h4>IA aloca entregador</h4>
+        <p>Nosso algoritmo seleciona o entregador mais próximo e com melhor avaliação em tempo real.</p>
       </div>
-      <div class="step-arrow">→</div>
-      <div class="step-item">
-        <div class="step-num">03</div>
-        <div class="step-icon">📍</div>
+      <div class="how-card reveal reveal-delay-3">
+        <div class="how-num">03</div>
+        <div class="how-icon">📍</div>
         <h4>Acompanhe ao vivo</h4>
-        <p>Veja no mapa onde está seu pedido a cada momento, com atualizações automáticas.</p>
+        <p>GPS atualizado a cada 10 segundos. Notificações automáticas para você e seu cliente.</p>
       </div>
-      <div class="step-arrow">→</div>
-      <div class="step-item">
-        <div class="step-num">04</div>
-        <div class="step-icon">✅</div>
-        <h4>Entregue!</h4>
-        <p>Receba confirmação por foto e avalie a entrega. Seu histórico fica salvo na plataforma.</p>
+      <div class="how-card reveal reveal-delay-4">
+        <div class="how-num">04</div>
+        <div class="how-icon">✅</div>
+        <h4>Entregue & confirmado</h4>
+        <p>Foto da entrega + assinatura digital. Relatório completo salvo no seu painel.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PLANOS -->
+<!-- ═══════════════ APP SHOWCASE ═══════════════ -->
+<section class="app-section" id="app">
+  <div class="container app-inner">
+    <div class="app-text reveal">
+      <span class="sec-tag">Aplicativo RotaX</span>
+      <h2 class="sec-h" style="color:#fff">Gestão na palma da mão</h2>
+      <p>O app RotaX para lojistas te dá visibilidade total: acompanhe entregas ao vivo, gerencie pedidos, veja relatórios e fale com entregadores — tudo em um lugar só.</p>
+      <div class="app-features">
+        <div class="app-feat">
+          <div class="app-feat-icon">🗺️</div>
+          <div class="app-feat-text">
+            <h5>Mapa em tempo real</h5>
+            <p>Veja todos os seus entregadores no mapa com posição atualizada a cada 10 segundos.</p>
+          </div>
+        </div>
+        <div class="app-feat">
+          <div class="app-feat-icon">📊</div>
+          <div class="app-feat-text">
+            <h5>Dashboard de performance</h5>
+            <p>Métricas de SLA, tempo médio, taxa de sucesso e NPS dos clientes em tempo real.</p>
+          </div>
+        </div>
+        <div class="app-feat">
+          <div class="app-feat-icon">🔔</div>
+          <div class="app-feat-text">
+            <h5>Notificações inteligentes</h5>
+            <p>Alertas automáticos para atrasos, tentativas de entrega e confirmações. Customizáveis.</p>
+          </div>
+        </div>
+      </div>
+      <div class="app-btns">
+        <a href="#" class="app-store-btn">
+          <span class="asb-icon">🍎</span>
+          <div><span class="asb-small">Disponível na</span><span class="asb-name">App Store</span></div>
+        </a>
+        <a href="#" class="app-store-btn">
+          <span class="asb-icon">▶</span>
+          <div><span class="asb-small">Disponível no</span><span class="asb-name">Google Play</span></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="app-phones reveal reveal-delay-2">
+      <div class="ap1">
+        <div class="ap-screen">
+          <div class="ap-header"><p>Lojista · Dashboard</p><h6>Resumo do dia</h6></div>
+          <div class="ap-body">
+            <div class="ap-row">
+              <div class="ap-stat"><label>Enviadas</label><span>47</span></div>
+              <div class="ap-stat"><label>Entregues</label><span>38</span></div>
+              <div class="ap-stat"><label>Em rota</label><span>9</span></div>
+            </div>
+            <div class="ap-map">
+              <div class="ap-map-grid"></div>
+              <div class="ap-map-truck">🚚</div>
+            </div>
+            <div style="height:8px"></div>
+            <div class="ap-list-item"><div class="ap-dot" style="background:#16a34a"></div><p>RX-4821</p><span>Entregue 10:51</span></div>
+            <div class="ap-list-item"><div class="ap-dot" style="background:#0A4D8C"></div><p>RX-4822</p><span>Em rota · 5min</span></div>
+            <div class="ap-list-item"><div class="ap-dot" style="background:#FFB703"></div><p>RX-4823</p><span>Coletando...</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="ap2">
+        <div class="ap-screen">
+          <div class="ap-header" style="background:#16a34a"><p>Entregador · App</p><h6>Próximas entregas</h6></div>
+          <div class="ap-body">
+            <div class="ap-row">
+              <div class="ap-stat"><label>Hoje</label><span>12</span></div>
+              <div class="ap-stat"><label>Pendentes</label><span>4</span></div>
+              <div class="ap-stat"><label>Ganhos</label><span style="font-size:11px">R$94</span></div>
+            </div>
+            <div style="height:8px"></div>
+            <div class="ap-list-item"><div class="ap-dot" style="background:#0A4D8C"></div><p>Av. Brasil, 889</p><span>1.2km</span></div>
+            <div class="ap-list-item"><div class="ap-dot" style="background:#0A4D8C"></div><p>R. Mato Grosso, 44</p><span>2.8km</span></div>
+            <div class="ap-list-item"><div class="ap-dot" style="background:#94a3b8"></div><p>R. São Paulo, 210</p><span>4.1km</span></div>
+            <div class="ap-list-item"><div class="ap-dot" style="background:#94a3b8"></div><p>Av. Paulista, 1578</p><span>5.6km</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ DASHBOARD ═══════════════ -->
+<section class="dash-section" id="dashboard">
+  <div class="container dash-inner">
+    <div class="dash-mockup reveal">
+      <div class="dash-bar">
+        <div class="db-dot db-d1"></div>
+        <div class="db-dot db-d2"></div>
+        <div class="db-dot db-d3"></div>
+        <span>dashboard.rotax.com.br</span>
+      </div>
+      <div class="dash-content">
+        <div class="dash-sidebar">
+          <div class="ds-icon active">📊</div>
+          <div class="ds-icon">📦</div>
+          <div class="ds-icon">🗺️</div>
+          <div class="ds-icon">💬</div>
+          <div class="ds-icon">⚙️</div>
+        </div>
+        <div class="dash-main">
+          <div class="dm-row">
+            <div class="dm-card"><label>Total entregas</label><strong>1.284 <span class="up">+18%</span></strong></div>
+            <div class="dm-card"><label>Taxa sucesso</label><strong>98.4% <span class="up">+0.3%</span></strong></div>
+            <div class="dm-card"><label>Ticket médio</label><strong>R$23 <span class="dn">-2%</span></strong></div>
+          </div>
+          <div class="dm-chart-row">
+            <div class="dm-chart-box">
+              <label>Entregas por dia (Jun)</label>
+              <div class="mini-bars" id="miniBars"></div>
+            </div>
+            <div class="dm-chart-box">
+              <label>Status atual</label>
+              <div class="donut-wrap">
+                <svg width="72" height="72" viewBox="0 0 72 72">
+                  <circle cx="36" cy="36" r="28" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+                  <circle cx="36" cy="36" r="28" fill="none" stroke="#0A4D8C" stroke-width="10" stroke-dasharray="105 71" stroke-dashoffset="-17" stroke-linecap="round"/>
+                  <circle cx="36" cy="36" r="28" fill="none" stroke="#FFB703" stroke-width="10" stroke-dasharray="35 141" stroke-dashoffset="-122" stroke-linecap="round"/>
+                  <text x="36" y="40" text-anchor="middle" font-size="11" font-weight="800" font-family="Syne,sans-serif" fill="#0d1b2a">98%</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="dm-chart-box dm-list">
+            <label>Últimas entregas</label>
+            <div class="dm-list-row"><span>RX-4821 · Av. Brasil, 889</span><span class="dm-status st-g">Entregue</span></div>
+            <div class="dm-list-row"><span>RX-4820 · R. XV, 100</span><span class="dm-status st-b">Em rota</span></div>
+            <div class="dm-list-row"><span>RX-4819 · R. São Paulo, 44</span><span class="dm-status st-o">Coletando</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-text reveal reveal-delay-2" style="background:none;padding:0">
+      <span class="sec-tag green">Dashboard Exclusivo</span>
+      <h2 class="sec-h">Visibilidade total da sua operação</h2>
+      <p style="color:var(--text-2);font-size:17px;margin-bottom:32px;line-height:1.7">Acompanhe KPIs de entrega em tempo real, exporte relatórios em PDF/Excel, crie alertas personalizados e tome decisões baseadas em dados — tudo numa interface limpa e intuitiva.</p>
+      <div class="app-features">
+        <div class="app-feat">
+          <div class="app-feat-icon" style="background:var(--blue-l)">📈</div>
+          <div class="app-feat-text">
+            <h5 style="color:var(--text)">Relatórios automáticos</h5>
+            <p style="color:var(--text-2)">Receba resumos diários, semanais e mensais por e-mail ou WhatsApp.</p>
+          </div>
+        </div>
+        <div class="app-feat">
+          <div class="app-feat-icon" style="background:var(--green-l)">🔗</div>
+          <div class="app-feat-text">
+            <h5 style="color:var(--text)">Integrações nativas</h5>
+            <p style="color:var(--text-2)">Shopify, WooCommerce, Mercado Livre, TOTVS, SAP e +40 plataformas.</p>
+          </div>
+        </div>
+        <div class="app-feat">
+          <div class="app-feat-icon" style="background:#fff7ed">🎯</div>
+          <div class="app-feat-text">
+            <h5 style="color:var(--text)">Metas e alertas</h5>
+            <p style="color:var(--text-2)">Configure SLAs, receba alertas quando uma meta estiver em risco.</p>
+          </div>
+        </div>
+      </div>
+      <a href="#" class="btn btn-primary">Ver demonstração →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CALCULADORA ═══════════════ -->
+<section class="section calc-section" id="calculadora">
+  <div class="container">
+    <div class="sec-header reveal">
+      <span class="sec-tag">Calculadora</span>
+      <h2 class="sec-h">Simule o valor do frete</h2>
+      <p class="sec-p">Calcule o custo estimado da sua entrega sem compromisso.</p>
+    </div>
+    <div class="calc-inner">
+      <div class="calc-box reveal">
+        <div class="calc-field">
+          <label>Tipo de entrega</label>
+          <select id="cTipo" onchange="calcular()">
+            <option value="expressa">⚡ Expressa (até 45 min)</option>
+            <option value="agendada">📦 Agendada (dia e hora)</option>
+            <option value="noturna">🌙 Noturna (18h–23h)</option>
+            <option value="corporativa">🏢 Corporativa (volume)</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label>Distância estimada (km)</label>
+          <input type="range" id="cDist" min="1" max="50" value="8" oninput="calcular();document.getElementById('distVal').textContent=this.value+'km'" style="width:100%;margin-bottom:6px">
+          <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-2)"><span>1km</span><strong id="distVal">8km</strong><span>50km</span></div>
+        </div>
+        <div class="calc-field">
+          <label>Peso do pacote</label>
+          <select id="cPeso" onchange="calcular()">
+            <option value="0">Até 500g</option>
+            <option value="2">500g – 2kg</option>
+            <option value="5">2kg – 5kg</option>
+            <option value="10">5kg – 10kg</option>
+            <option value="20">Acima de 10kg</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label>Seguro adicional</label>
+          <select id="cSeguro" onchange="calcular()">
+            <option value="0">Sem seguro extra</option>
+            <option value="3">Até R$500 (+R$3)</option>
+            <option value="7">Até R$1.500 (+R$7)</option>
+            <option value="14">Até R$5.000 (+R$14)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="calc-result reveal reveal-delay-2">
+        <div class="cr-label">Valor estimado</div>
+        <div class="cr-value" id="crValue">R$ 0,00</div>
+        <div class="cr-sub" id="crSub">Selecione as opções ao lado</div>
+        <div class="cr-details">
+          <div class="cr-det"><label>Prazo</label><span id="crPrazo">—</span></div>
+          <div class="cr-det"><label>Modalidade</label><span id="crModal">—</span></div>
+          <div class="cr-det"><label>Cobre</label><span id="crCobre">—</span></div>
+          <div class="cr-det"><label>Válido por</label><span id="crValido">—</span></div>
+        </div>
+        <a href="#" class="btn btn-white" style="margin-top:24px;width:100%;justify-content:center" onclick="showToast('✅ Orçamento enviado para seu e-mail!')">Solicitar orçamento →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PLANOS ═══════════════ -->
 <section class="section" id="planos">
   <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Planos</span>
-      <h2>Simples e transparente</h2>
-      <p>Sem taxas escondidas. Pague pelo que usar, ou assine um plano e economize.</p>
+    <div class="sec-header reveal">
+      <span class="sec-tag">Planos e Preços</span>
+      <h2 class="sec-h">Transparência total, sem surpresas</h2>
+      <p class="sec-p">Comece grátis. Escale quando precisar. Cancele quando quiser.</p>
     </div>
-    <div class="plans-toggle">
-      <button class="toggle-btn active" id="btnMensal" onclick="togglePlano('mensal')">Mensal</button>
-      <button class="toggle-btn" id="btnAnual" onclick="togglePlano('anual')">Anual <span class="save-badge">-20%</span></button>
+    <div class="plans-toggle-wrap">
+      <div class="plans-toggle">
+        <button class="pt-btn active" id="btnM" onclick="setPlan('mensal')">Mensal</button>
+        <button class="pt-btn" id="btnA" onclick="setPlan('anual')">Anual <span class="save-pill">Economize 20%</span></button>
+      </div>
     </div>
     <div class="plans-grid">
-      <div class="plan-card">
-        <h4>Básico</h4>
-        <p class="plan-sub">Para iniciantes</p>
-        <div class="plan-price">
-          <span class="price-val" id="p1">R$ 0</span>
-          <span class="price-per">/mês</span>
+      <div class="plan-card reveal reveal-delay-1">
+        <div class="plan-icon">🚀</div>
+        <div class="plan-name">Starter</div>
+        <div class="plan-sub">Para quem está começando</div>
+        <div class="plan-price-wrap">
+          <div class="plan-price-free">Grátis</div>
         </div>
-        <ul class="plan-features">
-          <li>✓ Até 20 entregas/mês</li>
-          <li>✓ Rastreamento básico</li>
-          <li>✓ Suporte por email</li>
-          <li class="off">✗ API de integração</li>
-          <li class="off">✗ Dashboard avançado</li>
+        <ul class="plan-ul">
+          <li><span class="ck">✓</span> Até 30 entregas/mês</li>
+          <li><span class="ck">✓</span> Rastreamento básico</li>
+          <li><span class="ck">✓</span> App para lojista</li>
+          <li><span class="ck">✓</span> Suporte por e-mail</li>
+          <li class="off"><span class="xk">✗</span> API de integração</li>
+          <li class="off"><span class="xk">✗</span> Dashboard avançado</li>
+          <li class="off"><span class="xk">✗</span> Relatórios exportáveis</li>
         </ul>
-        <a href="#" class="btn-outline full-btn">Começar Grátis</a>
+        <a href="#" class="btn btn-outline btn-full">Começar Grátis</a>
       </div>
-      <div class="plan-card plan-featured">
-        <div class="plan-badge">Mais Escolhido</div>
-        <h4>Profissional</h4>
-        <p class="plan-sub">Para negócios em crescimento</p>
-        <div class="plan-price">
-          <span class="price-val" id="p2">R$ 189</span>
-          <span class="price-per">/mês</span>
+
+      <div class="plan-card popular reveal reveal-delay-2">
+        <div class="plan-popular-badge">🏆 Mais Escolhido</div>
+        <div class="plan-icon">⚡</div>
+        <div class="plan-name">Profissional</div>
+        <div class="plan-sub">Para negócios em crescimento</div>
+        <div class="plan-price-wrap">
+          <div class="plan-price"><sup>R$</sup><span id="p2val">189</span><span>/mês</span></div>
         </div>
-        <ul class="plan-features">
-          <li>✓ Entregas ilimitadas</li>
-          <li>✓ Rastreamento em tempo real</li>
-          <li>✓ Suporte prioritário 24/7</li>
-          <li>✓ API REST completa</li>
-          <li class="off">✗ Dashboard white-label</li>
+        <ul class="plan-ul">
+          <li><span class="ck">✓</span> Entregas ilimitadas</li>
+          <li><span class="ck">✓</span> Rastreamento em tempo real</li>
+          <li><span class="ck">✓</span> Suporte prioritário 24/7</li>
+          <li><span class="ck">✓</span> API REST completa</li>
+          <li><span class="ck">✓</span> Dashboard avançado</li>
+          <li><span class="ck">✓</span> Relatórios em PDF/Excel</li>
+          <li class="off"><span class="xk">✗</span> Dashboard white-label</li>
         </ul>
-        <a href="#" class="btn-primary full-btn">Assinar Agora</a>
+        <a href="#" class="btn btn-primary btn-full">Assinar Agora</a>
       </div>
-      <div class="plan-card">
-        <h4>Empresarial</h4>
-        <p class="plan-sub">Para grandes volumes</p>
-        <div class="plan-price">
-          <span class="price-val" id="p3">R$ 590</span>
-          <span class="price-per">/mês</span>
+
+      <div class="plan-card reveal reveal-delay-3">
+        <div class="plan-icon">🏢</div>
+        <div class="plan-name">Empresarial</div>
+        <div class="plan-sub">Para grandes volumes e times</div>
+        <div class="plan-price-wrap">
+          <div class="plan-price"><sup>R$</sup><span id="p3val">590</span><span>/mês</span></div>
         </div>
-        <ul class="plan-features">
-          <li>✓ Volume ilimitado</li>
-          <li>✓ Rastreamento premium</li>
-          <li>✓ Gerente dedicado</li>
-          <li>✓ API + Webhooks</li>
-          <li>✓ Dashboard white-label</li>
+        <ul class="plan-ul">
+          <li><span class="ck">✓</span> Volume ilimitado</li>
+          <li><span class="ck">✓</span> Rastreamento premium</li>
+          <li><span class="ck">✓</span> Gerente de conta dedicado</li>
+          <li><span class="ck">✓</span> API + Webhooks + SDK</li>
+          <li><span class="ck">✓</span> Dashboard white-label</li>
+          <li><span class="ck">✓</span> SLA contratual garantido</li>
+          <li><span class="ck">✓</span> Onboarding personalizado</li>
         </ul>
-        <a href="#" class="btn-outline full-btn">Falar com Vendas</a>
+        <a href="#contato" class="btn btn-outline btn-full">Falar com Vendas</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- DEPOIMENTOS -->
-<section class="section bg-light">
+<!-- ═══════════════ DEPOIMENTOS ═══════════════ -->
+<section class="testimonials-section">
   <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Depoimentos</span>
-      <h2>Quem usa, recomenda</h2>
+    <div class="sec-header reveal">
+      <span class="sec-tag">Depoimentos</span>
+      <h2 class="sec-h">Quem usa, recomenda</h2>
+      <p class="sec-p">Mais de 4.200 empresas transformaram sua logística com a RotaX.</p>
     </div>
     <div class="reviews-grid">
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
-        <p>"A RotaX transformou nossa operação de e-commerce. Taxa de entrega no prazo subiu de 82% para 97% em 2 meses."</p>
-        <div class="reviewer">
-          <div class="avatar av-blue">MR</div>
+      <div class="rev-card reveal reveal-delay-1">
+        <div class="rev-stars"><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span></div>
+        <p class="rev-text">"A RotaX transformou nossa operação de e-commerce. A taxa de entrega no prazo subiu de 82% para 97% em apenas 2 meses. A API integrou perfeitamente com o nosso ERP."</p>
+        <div class="rev-divider"></div>
+        <div class="rev-author">
+          <div class="rev-avatar" style="background:#bfdbfe;color:#1d4ed8">MR</div>
           <div>
-            <strong>Marina Rezende</strong>
-            <span>CEO · Loja Primavera</span>
+            <div class="rev-name">Marina Rezende</div>
+            <div class="rev-role">CEO · Loja Primavera · São Paulo, SP</div>
           </div>
         </div>
       </div>
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
-        <p>"Rastreamento em tempo real é incrível. Meus clientes adoram receber notificações automáticas. Suporte ótimo!"</p>
-        <div class="reviewer">
-          <div class="avatar av-orange">JN</div>
+      <div class="rev-card reveal reveal-delay-2">
+        <div class="rev-stars"><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span></div>
+        <p class="rev-text">"Rastreamento em tempo real é simplesmente incrível. Meus clientes adoram receber as notificações no WhatsApp. Nunca mais tive reclamação de 'não recebi'. Suporte top!"</p>
+        <div class="rev-divider"></div>
+        <div class="rev-author">
+          <div class="rev-avatar" style="background:#fde68a;color:#92400e">JN</div>
           <div>
-            <strong>João Nunes</strong>
-            <span>Gerente · Farmácia Central</span>
+            <div class="rev-name">João Nunes</div>
+            <div class="rev-role">Gerente · Farmácia Central · Araçatuba, SP</div>
           </div>
         </div>
       </div>
-      <div class="review-card">
-        <div class="stars">★★★★☆</div>
-        <p>"A API é muito bem documentada. Integrei no nosso sistema em menos de um dia. Recomendo para qualquer dev."</p>
-        <div class="reviewer">
-          <div class="avatar av-green">AS</div>
+      <div class="rev-card reveal reveal-delay-3">
+        <div class="rev-stars"><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span></div>
+        <p class="rev-text">"API muito bem documentada. Integrei no nosso sistema em menos de meio dia. Os webhooks funcionam perfeitamente. Recomendo para qualquer dev que precise de logística confiável."</p>
+        <div class="rev-divider"></div>
+        <div class="rev-author">
+          <div class="rev-avatar" style="background:#bbf7d0;color:#065f46">AS</div>
           <div>
-            <strong>Ana Silva</strong>
-            <span>CTO · TechBox</span>
+            <div class="rev-name">Ana Silva</div>
+            <div class="rev-role">CTO · TechBox · Campinas, SP</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card reveal reveal-delay-1">
+        <div class="rev-stars"><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span></div>
+        <p class="rev-text">"Migramos de outro serviço e a diferença foi gritante. O dashboard dá visibilidade que nunca tivemos antes. Nossa equipe de CS reduziu as consultas de status em 60%."</p>
+        <div class="rev-divider"></div>
+        <div class="rev-author">
+          <div class="rev-avatar" style="background:#ede9fe;color:#4c1d95">PL</div>
+          <div>
+            <div class="rev-name">Pedro Lima</div>
+            <div class="rev-role">COO · AutoPeças+ · Ribeirão Preto, SP</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card reveal reveal-delay-2">
+        <div class="rev-stars"><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span></div>
+        <p class="rev-text">"A entrega noturna abriu um mercado que não conseguíamos atender antes. Farmácia 24h com entregas até 23h — nosso faturamento noturno cresceu 140% em 4 meses."</p>
+        <div class="rev-divider"></div>
+        <div class="rev-author">
+          <div class="rev-avatar" style="background:#fecaca;color:#991b1b">RF</div>
+          <div>
+            <div class="rev-name">Roberto Fonseca</div>
+            <div class="rev-role">Diretor · Rede FarmaPlus · Interior SP</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card reveal reveal-delay-3">
+        <div class="rev-stars"><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span></div>
+        <p class="rev-text">"Plano Empresarial vale cada centavo. Gerente dedicado que realmente conhece o nosso negócio, relatórios customizados e SLA cumprido em 99.1% das vezes. Parceria real."</p>
+        <div class="rev-divider"></div>
+        <div class="rev-author">
+          <div class="rev-avatar" style="background:#d1fae5;color:#065f46">LC</div>
+          <div>
+            <div class="rev-name">Larissa Cunha</div>
+            <div class="rev-role">Supply Chain · Grupo Modavale · São Paulo, SP</div>
           </div>
         </div>
       </div>
@@ -311,75 +1376,675 @@
   </div>
 </section>
 
-<!-- CONTATO / CTA -->
-<section class="section cta-section" id="contato">
+<!-- ═══════════════ FAQ ═══════════════ -->
+<section class="section" id="faq">
   <div class="container">
-    <div class="cta-box">
-      <div class="cta-text">
-        <h2>Pronto para entregar mais?</h2>
-        <p>Fale com nossa equipe e descubra a solução ideal para o seu negócio.</p>
-        <div class="contact-row">
-          <span>📞 (18) 3000-0000</span>
-          <span>✉️ contato@rotax.com.br</span>
-          <span>🕐 Seg–Sex 8h–20h</span>
+    <div class="sec-header reveal">
+      <span class="sec-tag">Dúvidas frequentes</span>
+      <h2 class="sec-h">Tudo que você quer saber</h2>
+    </div>
+    <div class="faq-wrap" id="faqWrap">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Como funciona o rastreamento em tempo real? <span class="faq-chevron">▼</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Nosso sistema atualiza a posição GPS do entregador a cada 10 segundos. Você recebe notificações automáticas via WhatsApp e e-mail nas principais etapas: coleta, saída para entrega e confirmação. O link de rastreamento pode ser compartilhado com o cliente final para que ele acompanhe em tempo real também.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Quais cidades vocês atendem atualmente? <span class="faq-chevron">▼</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Atualmente operamos em Araçatuba, Birigui, Penápolis, Andradina, Lins, Marília e demais municípios do interior de São Paulo. Estamos em expansão constante — se sua cidade não está na lista, entre em contato e verifique a previsão de chegada para sua região.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">O que acontece se a entrega não for concluída? <span class="faq-chevron">▼</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Em caso de ausência do destinatário, o entregador tenta novamente em até 2 horas, sem custo adicional. Após 2 tentativas sem sucesso, o item é devolvido ao remetente automaticamente e você recebe uma notificação com fotos da tentativa. Para planos Profissional e Empresarial, é possível configurar até 3 tentativas.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Como funciona a integração via API? <span class="faq-chevron">▼</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Nossa API REST é totalmente documentada e disponível para planos Profissional e Empresarial. Você pode criar entregas, consultar status, listar histórico e receber webhooks em tempo real. Oferecemos SDKs para PHP, Node.js, Python e Ruby. O tempo médio de integração relatado pelos nossos clientes é de menos de 4 horas.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Os entregadores são verificados? Como funciona o processo? <span class="faq-chevron">▼</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Sim, 100% dos entregadores passam por verificação de antecedentes criminais, validação de CNH (para motoboys e carros), treinamento sobre manuseio de cargas, e têm avaliação contínua pelos clientes. Entregadores com nota abaixo de 4.0 são suspensos automaticamente para revisão. Você também pode avaliar individualmente após cada entrega.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Posso cancelar ou alterar meu plano a qualquer momento? <span class="faq-chevron">▼</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Sim! Você pode fazer upgrade, downgrade ou cancelamento a qualquer momento diretamente pelo painel, sem burocracia. No cancelamento, seu plano permanece ativo até o fim do período já pago. Para planos anuais, o reembolso proporcional dos meses não utilizados é processado em até 5 dias úteis.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CONTATO ═══════════════ -->
+<section class="contact-section" id="contato">
+  <div class="container contact-inner">
+    <div class="contact-text reveal">
+      <span class="sec-tag">Fale conosco</span>
+      <h2 class="sec-h">Pronto para transformar sua logística?</h2>
+      <p>Nossa equipe está pronta para entender seu negócio e montar a solução ideal para o seu volume e orçamento.</p>
+      <div class="contact-infos">
+        <div class="ci-item">
+          <div class="ci-icon">📞</div>
+          <div class="ci-text"><p>Telefone / WhatsApp</p><strong>(18) 3000-0000</strong></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon">✉️</div>
+          <div class="ci-text"><p>E-mail comercial</p><strong>contato@rotax.com.br</strong></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon">🕐</div>
+          <div class="ci-text"><p>Horário de atendimento</p><strong>Seg–Sex 8h–20h · Sáb 9h–14h</strong></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon">📍</div>
+          <div class="ci-text"><p>Sede</p><strong>Araçatuba, São Paulo – SP</strong></div>
         </div>
       </div>
-      <form class="contact-form" onsubmit="enviarContato(event)">
-        <input type="text" placeholder="Seu nome" id="cName" required />
-        <input type="email" placeholder="E-mail profissional" id="cEmail" required />
-        <select id="cAssunto">
-          <option value="">Assunto</option>
-          <option>Planos e Preços</option>
+    </div>
+
+    <form class="contact-form reveal reveal-delay-2" onsubmit="submitContact(event)">
+      <div class="cf-row">
+        <div class="cf-field"><label>Nome completo</label><input type="text" id="cfName" placeholder="Maria da Silva" required></div>
+        <div class="cf-field"><label>E-mail</label><input type="email" id="cfEmail" placeholder="maria@empresa.com.br" required></div>
+      </div>
+      <div class="cf-row">
+        <div class="cf-field"><label>Empresa</label><input type="text" id="cfEmpresa" placeholder="Nome da empresa"></div>
+        <div class="cf-field"><label>Telefone</label><input type="tel" id="cfTel" placeholder="(18) 90000-0000"></div>
+      </div>
+      <div class="cf-field full">
+        <label>Assunto</label>
+        <select id="cfAssunto" required>
+          <option value="">Selecione um assunto</option>
+          <option>Demonstração do produto</option>
+          <option>Planos e preços</option>
           <option>Integração / API</option>
           <option>Suporte técnico</option>
+          <option>Parceria / Investimento</option>
+          <option>Quero ser entregador</option>
           <option>Outros</option>
         </select>
-        <textarea placeholder="Sua mensagem..." id="cMsg" rows="3"></textarea>
-        <button type="submit" class="btn-primary full-btn">Enviar Mensagem</button>
-        <div id="formFeedback" class="form-feedback hidden"></div>
-      </form>
+      </div>
+      <div class="cf-field full">
+        <label>Mensagem</label>
+        <textarea id="cfMsg" placeholder="Descreva sua necessidade ou dúvida..." rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-orange btn-full" style="margin-top:4px">Enviar Mensagem 📨</button>
+      <div id="cfFeedback"></div>
+    </form>
+  </div>
+</section>
+
+<!-- ═══════════════ LIVE FEED ═══════════════ -->
+<div class="live-section">
+  <div class="container live-inner">
+    <div class="live-label"><div class="live-dot"></div> Entregas ao vivo:</div>
+    <div class="live-feed">
+      <div class="live-track" id="liveFeed"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ COBERTURA ═══════════════ -->
+<section class="coverage-section" id="cobertura">
+  <div class="container coverage-inner">
+    <div class="reveal">
+      <span class="sec-tag">Área de atuação</span>
+      <h2 class="sec-h">Onde a RotaX opera</h2>
+      <p class="sec-p" style="margin-bottom:28px">Presente nas principais cidades do interior de SP, com expansão constante para novas regiões.</p>
+      <div class="coverage-cities">
+        <div class="city-pill"><span class="cp-icon">🏙️</span><div class="cp-info"><strong>Araçatuba</strong><span>+800 entregadores</span></div><span class="cp-badge cp-ativo">Ativo</span></div>
+        <div class="city-pill"><span class="cp-icon">🏙️</span><div class="cp-info"><strong>Birigui</strong><span>+320 entregadores</span></div><span class="cp-badge cp-ativo">Ativo</span></div>
+        <div class="city-pill"><span class="cp-icon">🏙️</span><div class="cp-info"><strong>Penápolis</strong><span>+190 entregadores</span></div><span class="cp-badge cp-ativo">Ativo</span></div>
+        <div class="city-pill"><span class="cp-icon">🏙️</span><div class="cp-info"><strong>Andradina</strong><span>+160 entregadores</span></div><span class="cp-badge cp-ativo">Ativo</span></div>
+        <div class="city-pill"><span class="cp-icon">🏙️</span><div class="cp-info"><strong>Lins</strong><span>+240 entregadores</span></div><span class="cp-badge cp-ativo">Ativo</span></div>
+        <div class="city-pill"><span class="cp-icon">🏙️</span><div class="cp-info"><strong>Marília</strong><span>Em expansão</span></div><span class="cp-badge cp-breve">Em breve</span></div>
+        <div class="city-pill"><span class="cp-icon">🏙️</span><div class="cp-info"><strong>Presidente Prudente</strong><span>Q3 2026</span></div><span class="cp-badge cp-breve">Em breve</span></div>
+        <div class="city-pill"><span class="cp-icon">🏙️</span><div class="cp-info"><strong>São José do Rio Preto</strong><span>Q4 2026</span></div><span class="cp-badge cp-breve">Em breve</span></div>
+      </div>
+      <a href="#contato" class="btn btn-primary" style="margin-top:28px">Pedir cobertura na minha cidade →</a>
+    </div>
+
+    <div class="coverage-map-wrap reveal reveal-delay-2">
+      <div class="coverage-map">
+        <div class="cm-bg"></div>
+        <div class="cm-grid"></div>
+        <!-- Roads -->
+        <div class="cm-road h" style="top:33%"></div>
+        <div class="cm-road h" style="top:56%"></div>
+        <div class="cm-road h" style="top:74%"></div>
+        <div class="cm-road v" style="left:28%"></div>
+        <div class="cm-road v" style="left:52%"></div>
+        <div class="cm-road v" style="left:70%"></div>
+        <!-- Coverage zones -->
+        <div class="cm-zone" style="width:120px;height:120px;top:22%;left:16%;animation-delay:0s"></div>
+        <div class="cm-zone" style="width:90px;height:90px;top:18%;left:52%;animation-delay:.6s"></div>
+        <div class="cm-zone" style="width:80px;height:80px;top:44%;left:38%;animation-delay:1.2s"></div>
+        <div class="cm-zone" style="width:75px;height:75px;top:48%;left:64%;animation-delay:1.8s"></div>
+        <div class="cm-zone" style="width:70px;height:70px;top:30%;left:74%;animation-delay:.4s"></div>
+        <!-- City pins -->
+        <div class="cm-city" style="top:26%;left:20%"><div class="cm-pin" style="background:var(--blue)">A</div><span class="cm-city-name">Araçatuba</span></div>
+        <div class="cm-city" style="top:22%;left:56%"><div class="cm-pin" style="background:var(--blue)">B</div><span class="cm-city-name">Birigui</span></div>
+        <div class="cm-city" style="top:48%;left:42%"><div class="cm-pin" style="background:var(--blue)">P</div><span class="cm-city-name">Penápolis</span></div>
+        <div class="cm-city" style="top:52%;left:68%"><div class="cm-pin" style="background:var(--blue)">An</div><span class="cm-city-name">Andradina</span></div>
+        <div class="cm-city" style="top:34%;left:78%"><div class="cm-pin" style="background:var(--blue)">L</div><span class="cm-city-name">Lins</span></div>
+        <div class="cm-city" style="top:66%;left:30%"><div class="cm-pin" style="background:var(--text-3);opacity:.6">M</div><span class="cm-city-name" style="opacity:.6">Marília</span></div>
+      </div>
+      <div class="cm-legend">
+        <div class="cm-leg-item"><div class="cm-leg-dot" style="background:var(--blue)"></div>Cidade ativa</div>
+        <div class="cm-leg-item"><div class="cm-leg-dot" style="background:var(--text-3);opacity:.5"></div>Em expansão</div>
+        <div class="cm-leg-item"><div class="cm-leg-dot" style="background:var(--blue-m);border:2px dashed var(--blue)"></div>Zona de cobertura</div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <div class="logo" style="color:#fff">⬡ RotaX</div>
-      <p>Logística inteligente para o Brasil moderno.</p>
-      <div class="social-row">
-        <a href="#" aria-label="Instagram">📸</a>
-        <a href="#" aria-label="LinkedIn">💼</a>
-        <a href="#" aria-label="WhatsApp">💬</a>
+<!-- ═══════════════ COMPARATIVO ═══════════════ -->
+<section class="compare-section" id="comparativo">
+  <div class="container">
+    <div class="sec-header reveal">
+      <span class="sec-tag">Por que escolher a RotaX?</span>
+      <h2 class="sec-h">RotaX vs. outras opções</h2>
+      <p class="sec-p">Veja como nos comparamos com outras formas de logística no mercado.</p>
+    </div>
+    <div class="compare-table-wrap reveal">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Recurso</th>
+            <th class="highlight-col"><span class="ct-header-logo ct-ours">⬡ RotaX</span> <span class="ct-feat-tag">Melhor</span></th>
+            <th>Motoboy avulso</th>
+            <th>Correios / PAC</th>
+            <th>Grandes transportadoras</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Rastreamento em tempo real</td>
+            <td class="highlight-col-td"><span class="ct-yes">✓</span> GPS ao vivo</td>
+            <td><span class="ct-no">✗</span></td>
+            <td><span class="ct-partial">Por etapas</span></td>
+            <td><span class="ct-partial">Por etapas</span></td>
+          </tr>
+          <tr>
+            <td>Entrega expressa (45 min)</td>
+            <td class="highlight-col-td"><span class="ct-yes">✓</span></td>
+            <td><span class="ct-partial">Varia</span></td>
+            <td><span class="ct-no">✗</span></td>
+            <td><span class="ct-no">✗</span></td>
+          </tr>
+          <tr>
+            <td>Notificação automática ao cliente</td>
+            <td class="highlight-col-td"><span class="ct-yes">✓</span> WhatsApp + Email</td>
+            <td><span class="ct-no">✗</span></td>
+            <td><span class="ct-partial">Só email</span></td>
+            <td><span class="ct-partial">Só email</span></td>
+          </tr>
+          <tr>
+            <td>API para integração</td>
+            <td class="highlight-col-td"><span class="ct-yes">✓</span> REST + Webhooks</td>
+            <td><span class="ct-no">✗</span></td>
+            <td><span class="ct-partial">Limitada</span></td>
+            <td><span class="ct-yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>Confirmação por foto</td>
+            <td class="highlight-col-td"><span class="ct-yes">✓</span> Com timestamp</td>
+            <td><span class="ct-no">✗</span></td>
+            <td><span class="ct-no">✗</span></td>
+            <td><span class="ct-partial">Alguns casos</span></td>
+          </tr>
+          <tr>
+            <td>Preço médio por entrega</td>
+            <td class="highlight-col-td"><span class="ct-yes">✓</span> A partir de R$8</td>
+            <td><span class="ct-partial">R$15–30</span></td>
+            <td><span class="ct-partial">R$12–25</span></td>
+            <td><span class="ct-partial">R$10–40</span></td>
+          </tr>
+          <tr>
+            <td>Suporte 24/7</td>
+            <td class="highlight-col-td"><span class="ct-yes">✓</span> Planos Pro+</td>
+            <td><span class="ct-no">✗</span></td>
+            <td><span class="ct-no">✗</span></td>
+            <td><span class="ct-partial">Limitado</span></td>
+          </tr>
+          <tr>
+            <td>Entrega noturna (até 23h)</td>
+            <td class="highlight-col-td"><span class="ct-yes">✓</span></td>
+            <td><span class="ct-partial">Difícil</span></td>
+            <td><span class="ct-no">✗</span></td>
+            <td><span class="ct-no">✗</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare-note">* Comparativo baseado em pesquisa de mercado realizada em Janeiro/2026. Dados de concorrentes podem variar.</p>
+  </div>
+</section>
+
+<!-- ═══════════════ SEJA UM ENTREGADOR ═══════════════ -->
+<section class="driver-section" id="entregador">
+  <div class="container driver-inner">
+    <div class="driver-text reveal">
+      <span class="sec-tag">Trabalhe com a RotaX</span>
+      <h2 class="sec-h">Seja um entregador parceiro</h2>
+      <p>Trabalhe no seu próprio horário, receba de forma rápida e segura, e faça parte da maior rede de logística do interior de SP.</p>
+      <div class="driver-perks">
+        <div class="perk-card">
+          <div class="perk-icon">💸</div>
+          <h5>Ganhos competitivos</h5>
+          <p>Média de R$90–180/dia. Receba semanalmente via PIX, sem espera.</p>
+        </div>
+        <div class="perk-card">
+          <div class="perk-icon">⏰</div>
+          <h5>Horário flexível</h5>
+          <p>Você escolhe quando e quanto trabalhar. Sem mínimo de horas obrigatórias.</p>
+        </div>
+        <div class="perk-card">
+          <div class="perk-icon">📱</div>
+          <h5>App simples</h5>
+          <p>Aceite corridas, navegue com GPS integrado e veja seus ganhos em tempo real.</p>
+        </div>
+        <div class="perk-card">
+          <div class="perk-icon">🛡️</div>
+          <h5>Suporte e seguro</h5>
+          <p>Seguro de acidentes durante as entregas e suporte da equipe RotaX 24/7.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <div class="app-store-btn" style="cursor:default">
+          <span class="asb-icon">🍎</span>
+          <div><span class="asb-small">App Entregador na</span><span class="asb-name">App Store</span></div>
+        </div>
+        <div class="app-store-btn" style="cursor:default">
+          <span class="asb-icon">▶</span>
+          <div><span class="asb-small">App Entregador no</span><span class="asb-name">Google Play</span></div>
+        </div>
       </div>
     </div>
-    <div class="footer-links">
-      <div>
-        <strong>Empresa</strong>
-        <a href="#">Sobre nós</a>
-        <a href="#">Carreiras</a>
-        <a href="#">Imprensa</a>
+
+    <form class="driver-form reveal reveal-delay-2" onsubmit="submitDriver(event)">
+      <h4>Quero ser entregador</h4>
+      <p>Preencha o formulário e nossa equipe entrará em contato em até 24h.</p>
+      <div class="df-field"><label>Nome completo</label><input type="text" id="dfName" placeholder="Seu nome completo" required></div>
+      <div class="df-field"><label>WhatsApp</label><input type="tel" id="dfTel" placeholder="(18) 90000-0000" required></div>
+      <div class="df-field"><label>Cidade</label>
+        <select id="dfCidade" required>
+          <option value="">Selecione sua cidade</option>
+          <option>Araçatuba</option><option>Birigui</option><option>Penápolis</option>
+          <option>Andradina</option><option>Lins</option><option>Outra</option>
+        </select>
       </div>
-      <div>
-        <strong>Produto</strong>
-        <a href="#">Serviços</a>
-        <a href="#">Planos</a>
-        <a href="#">API Docs</a>
+      <div class="df-field"><label>Tipo de veículo</label>
+        <select id="dfVeiculo" required>
+          <option value="">Selecione o veículo</option>
+          <option>🏍️ Moto</option><option>🚗 Carro</option><option>🚐 Van/Utilitário</option><option>🚴 Bicicleta</option>
+        </select>
       </div>
+      <button type="submit" class="btn btn-orange btn-full" style="margin-top:8px">Quero me cadastrar 🚀</button>
+      <div id="driverFeedback"></div>
+    </form>
+  </div>
+</section>
+
+<!-- ═══════════════ BLOG ═══════════════ -->
+<section class="blog-section" id="blog">
+  <div class="container">
+    <div class="sec-header reveal" style="display:flex;justify-content:space-between;align-items:flex-end;text-align:left;margin-bottom:40px">
       <div>
-        <strong>Suporte</strong>
-        <a href="#">Central de Ajuda</a>
-        <a href="#">Status do Sistema</a>
-        <a href="#">Política de Privacidade</a>
+        <span class="sec-tag">Blog & Novidades</span>
+        <h2 class="sec-h" style="margin-bottom:0">Conteúdo sobre logística</h2>
+      </div>
+      <a href="#" class="btn btn-outline btn-sm" style="flex-shrink:0">Ver todos →</a>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card featured reveal reveal-delay-1">
+        <div class="blog-thumb bt-blue">
+          🚀
+          <span class="blog-tag-cat">Produto</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span class="blog-date">📅 28 Mai 2026</span>
+            <span class="blog-read">⏱ 5 min de leitura</span>
+          </div>
+          <h4>RotaX lança rastreamento por IA: previsão de entrega com 94% de precisão</h4>
+          <p>Nossa nova engine de IA analisa trânsito, clima e histórico de rotas para prever o horário exato de entrega. Conheça a tecnologia por trás da novidade.</p>
+          <a href="#" class="btn btn-outline">Ler artigo →</a>
+        </div>
+      </div>
+      <div class="blog-card reveal reveal-delay-2">
+        <div class="blog-thumb bt-orange">
+          📦
+          <span class="blog-tag-cat">Dicas</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span class="blog-date">📅 20 Mai 2026</span>
+            <span class="blog-read">⏱ 4 min</span>
+          </div>
+          <h4>5 erros de embalagem que aumentam sua taxa de devoluções</h4>
+          <p>Pequenos erros na hora de embalar podem custar caro. Veja os mais comuns e como evitá-los.</p>
+          <a href="#" class="btn btn-outline">Ler artigo →</a>
+        </div>
+      </div>
+      <div class="blog-card reveal reveal-delay-3">
+        <div class="blog-thumb bt-green">
+          📊
+          <span class="blog-tag-cat">Cases</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span class="blog-date">📅 10 Mai 2026</span>
+            <span class="blog-read">⏱ 6 min</span>
+          </div>
+          <h4>Como a Farmácia Central cresceu 140% nas entregas usando a RotaX</h4>
+          <p>Estudo de caso completo sobre como a entrega noturna transformou a operação de uma rede do interior.</p>
+          <a href="#" class="btn btn-outline">Ler artigo →</a>
+        </div>
       </div>
     </div>
   </div>
-  <div class="footer-bottom">
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-mark">⬡</div>
+        RotaX
+      </a>
+      <p>Logística inteligente para o Brasil moderno. Tecnologia que entrega mais do que pacotes — entrega resultados.</p>
+      <div class="footer-socials">
+        <a href="#" class="fs-btn" aria-label="Instagram">📸</a>
+        <a href="#" class="fs-btn" aria-label="LinkedIn">💼</a>
+        <a href="#" class="fs-btn" aria-label="WhatsApp">💬</a>
+        <a href="#" class="fs-btn" aria-label="YouTube">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Empresa</h5>
+      <a href="#">Sobre a RotaX</a>
+      <a href="#">Carreiras</a>
+      <a href="#">Imprensa</a>
+      <a href="#">Blog</a>
+      <a href="#">Responsabilidade</a>
+    </div>
+    <div class="footer-col">
+      <h5>Produto</h5>
+      <a href="#">Serviços</a>
+      <a href="#">Planos</a>
+      <a href="#">Calculadora</a>
+      <a href="#">API & Docs</a>
+      <a href="#">Status do Sistema</a>
+    </div>
+    <div class="footer-col">
+      <h5>Suporte</h5>
+      <a href="#">Central de Ajuda</a>
+      <a href="#">FAQ</a>
+      <a href="#">Termos de Uso</a>
+      <a href="#">Política de Privacidade</a>
+      <a href="#">LGPD</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
     <p>© 2026 RotaX Entregas LTDA · CNPJ 00.000.000/0001-00 · Araçatuba – SP</p>
+    <div class="footer-badges">
+      <span class="fb-badge">🔒 SSL Seguro</span>
+      <span class="fb-badge">✅ LGPD</span>
+      <span class="fb-badge">🏆 ISO 9001</span>
+    </div>
   </div>
 </footer>
 
-<script src="script.js"></script>
+<!-- Toast & Back-to-top -->
+<div id="toast">✅ Mensagem enviada com sucesso!</div>
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Topo">↑</button>
+
+<script>
+/* ── NAV ── */
+const nav = document.getElementById('nav');
+const mob = document.getElementById('mobMenu');
+document.getElementById('menuToggle').addEventListener('click',()=>mob.classList.toggle('open'));
+mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mob.classList.remove('open')));
+
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('solid',window.scrollY>20);
+  document.getElementById('btt').classList.toggle('show',window.scrollY>400);
+  activateNav();
+});
+nav.classList.add('solid');
+
+function activateNav(){
+  const sections=['servicos','rastreamento','app','planos','calculadora','faq'];
+  let cur='';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&el.getBoundingClientRect().top<120)cur=id;
+  });
+  document.querySelectorAll('.nav-lk').forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+  });
+}
+
+/* ── SCROLL REVEAL ── */
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target);}});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+/* ── COUNT-UP ── */
+function countUp(id,target,suffix,dur){
+  const el=document.getElementById(id);
+  if(!el)return;
+  let start=0;const step=target/60;
+  const timer=setInterval(()=>{
+    start=Math.min(start+step,target);
+    el.textContent=Math.round(start);
+    if(start>=target){el.textContent=target;clearInterval(timer);}
+  },dur/60);
+}
+const statsObs=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){
+    countUp('s1',120,'K',1400);countUp('s2',8,'K',1200);
+    countUp('s3',98,'%',1000);countUp('s4',42,'min',900);
+    statsObs.disconnect();
+  }
+},{threshold:.4});
+const strip=document.querySelector('.stats-strip');
+if(strip)statsObs.observe(strip);
+
+/* ── MINI BARS CHART ── */
+(function(){
+  const data=[38,52,44,61,49,58,66,71,45,55,63,70,58,67,74,62,78,81,69,72,85,77,88,91,79,84,92,87,95,88];
+  const wrap=document.getElementById('miniBars');
+  if(!wrap)return;
+  const max=Math.max(...data);
+  data.forEach((v,i)=>{
+    const b=document.createElement('div');
+    b.className='mini-bar';
+    b.style.height=Math.round((v/max)*100)+'%';
+    b.style.background=i===data.length-1?'#FFB703':'#0A4D8C';
+    b.style.opacity=i<data.length-8?'0.35':i<data.length-1?'0.65':'1';
+    b.title=`Dia ${i+1}: ${v} entregas`;
+    wrap.appendChild(b);
+  });
+})();
+
+/* ── TRACKING ── */
+const PEDIDOS={
+  'RX-4821':{status:'Em rota',badge:'tb-blue',eta:'~8 min',origem:'Rua das Flores, 212 – Centro',destino:'Av. Brasil, 889 – Vila Nova',courierInit:'CM',courierBg:'#bfdbfe',courierColor:'#1d4ed8',courier:'Carlos Mendes',courierNote:'☆ 4.9 · 347 entregas',
+    tl:[{i:'✅',l:'Pedido confirmado',t:'10:04',s:'d'},{i:'📦',l:'Coletado pelo entregador',t:'10:22',s:'d'},{i:'🏍️',l:'Em rota para entrega',t:'Agora',s:'a'},{i:'📸',l:'Confirmação por foto',t:'Pendente',s:'p'},{i:'🏠',l:'Entregue',t:'Previsão 10:55',s:'p'}]},
+  'RX-1003':{status:'Entregue ✓',badge:'tb-green',eta:'Concluído 08:51',origem:'Rua XV de Novembro, 100',destino:'Rua Mato Grosso, 510',courierInit:'FL',courierBg:'#bbf7d0',courierColor:'#065f46',courier:'Fernanda Lima',courierNote:'☆ 5.0 · 1.204 entregas',
+    tl:[{i:'✅',l:'Pedido confirmado',t:'08:00',s:'d'},{i:'📦',l:'Coletado pelo entregador',t:'08:18',s:'d'},{i:'🏍️',l:'Em rota para entrega',t:'08:35',s:'d'},{i:'📸',l:'Foto de confirmação registrada',t:'08:49',s:'d'},{i:'🏠',l:'Entregue com sucesso',t:'08:51',s:'d'}]},
+  'RX-7762':{status:'Saiu para entrega',badge:'tb-blue',eta:'Previsão: 35 min',origem:'Rua São Paulo, 44',destino:'Av. Paulista, 1578',courierInit:'RO',courierBg:'#fde68a',courierColor:'#92400e',courier:'Ricardo Oliveira',courierNote:'☆ 4.7 · 589 entregas',
+    tl:[{i:'✅',l:'Pedido confirmado',t:'11:20',s:'d'},{i:'📦',l:'Coletado pelo entregador',t:'11:38',s:'d'},{i:'🏍️',l:'Saiu para entrega',t:'11:52',s:'a'},{i:'📸',l:'Confirmação por foto',t:'Pendente',s:'p'},{i:'🏠',l:'Entregue',t:'Previsão 12:30',s:'p'}]},
+  'RX-9900':{status:'Aguardando coleta',badge:'tb-orange',eta:'Estimativa: 20 min',origem:'R. Marechal Deodoro, 88',destino:'R. Boa Vista, 321 – Jd. Sumaré',courierInit:'...',courierBg:'#e2e8f0',courierColor:'#64748b',courier:'Aguardando alocação',courierNote:'Buscando entregador próximo',
+    tl:[{i:'✅',l:'Pedido confirmado',t:'14:00',s:'d'},{i:'🤖',l:'Alocando entregador',t:'Agora',s:'a'},{i:'🏍️',l:'Em rota para coleta',t:'Pendente',s:'p'},{i:'📸',l:'Confirmação por foto',t:'Pendente',s:'p'},{i:'🏠',l:'Entregue',t:'Pendente',s:'p'}]}
+};
+
+function setCode(c){
+  document.getElementById('trackInput').value=c;
+  rastrear();
+  setTimeout(()=>document.getElementById('rastreamento').scrollIntoView({behavior:'smooth',block:'start'}),50);
+}
+
+function rastrear(){
+  const raw=document.getElementById('trackInput').value.trim().toUpperCase();
+  const el=document.getElementById('trackResult');
+  el.className='show';
+  if(!raw){el.innerHTML='<p style="color:#dc2626;font-weight:600;padding:12px 0">⚠️ Por favor insira um código de rastreamento.</p>';return;}
+  const p=PEDIDOS[raw];
+  if(!p){
+    el.innerHTML=`<div style="text-align:center;padding:20px 0"><div style="font-size:48px;margin-bottom:12px">🔍</div><p style="font-weight:700;font-size:18px;margin-bottom:8px">Código não encontrado</p><p style="color:var(--text-2);font-size:14px">Verifique se o código está correto ou tente um dos exemplos acima.</p></div>`;
+    return;
+  }
+  const tlH=p.tl.map(t=>{
+    const cls=t.s==='d'?'tl-d':t.s==='a'?'tl-a':'tl-p';
+    const ic=t.s==='d'?'✓':t.s==='a'?'●':'○';
+    return `<div class="tl-row"><div class="tl-dot ${cls}">${ic}</div><div class="tl-text"><h5>${t.l}</h5><p>${t.t}</p></div></div>`;
+  }).join('');
+
+  el.innerHTML=`
+    <div class="tr-header">
+      <div><span class="tr-code">Pedido<strong>${raw}</strong></span><p style="font-size:13px;color:var(--text-3);margin-top:4px">ETA: ${p.eta}</p></div>
+      <span class="tr-badge ${p.badge}">${p.status}</span>
+    </div>
+    <div class="tr-meta">
+      <div class="tr-meta-item"><label>📤 Origem</label><span>${p.origem}</span></div>
+      <div class="tr-meta-item"><label>📥 Destino</label><span>${p.destino}</span></div>
+    </div>
+    <div class="tr-courier">
+      <div class="courier-av" style="background:${p.courierBg};color:${p.courierColor}">${p.courierInit}</div>
+      <div class="courier-info"><strong>🏍️ ${p.courier}</strong><p>${p.courierNote}</p></div>
+    </div>
+    <div class="tr-timeline">${tlH}</div>`;
+}
+
+document.getElementById('trackInput').addEventListener('keydown',e=>{if(e.key==='Enter')rastrear();});
+
+/* ── PLANS ── */
+const prices={mensal:['189','590'],anual:['151','472']};
+function setPlan(t){
+  document.getElementById('btnM').classList.toggle('active',t==='mensal');
+  document.getElementById('btnA').classList.toggle('active',t==='anual');
+  const ids=['p2val','p3val'];
+  ids.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    el.style.transition='all .2s';el.style.opacity='0';el.style.transform='scale(.85)';
+    setTimeout(()=>{el.textContent=prices[t][i];el.style.opacity='1';el.style.transform='scale(1)';},180);
+  });
+}
+
+/* ── CALCULATOR ── */
+const baseRates={expressa:8,agendada:5.5,noturna:9,corporativa:4};
+const prazoMap={expressa:'Até 45 min',agendada:'No dia agendado',noturna:'18h–23h',corporativa:'Conforme SLA'};
+const modalMap={expressa:'Expressa',agendada:'Agendada',noturna:'Noturna',corporativa:'Corporativa'};
+const cobreMap={expressa:'Região metro',agendada:'Cidade e região',noturna:'Região metro',corporativa:'Rota personalizada'};
+function calcular(){
+  const tipo=document.getElementById('cTipo').value;
+  const dist=parseInt(document.getElementById('cDist').value)||1;
+  const peso=parseFloat(document.getElementById('cPeso').value)||0;
+  const seg=parseFloat(document.getElementById('cSeguro').value)||0;
+  const base=baseRates[tipo];
+  let val=base+(dist*0.38)+(peso*0.25)+seg;
+  if(dist>20)val+=dist*0.1;
+  val=Math.max(val,8);
+  document.getElementById('crValue').textContent='R$ '+val.toFixed(2).replace('.',',');
+  document.getElementById('crSub').textContent='Estimativa para '+dist+'km com '+document.getElementById('cPeso').options[document.getElementById('cPeso').selectedIndex].text;
+  document.getElementById('crPrazo').textContent=prazoMap[tipo];
+  document.getElementById('crModal').textContent=modalMap[tipo];
+  document.getElementById('crCobre').textContent=cobreMap[tipo];
+  document.getElementById('crValido').textContent='24 horas';
+}
+calcular();
+
+/* ── FAQ ── */
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item');
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+
+function submitContact(e){
+  e.preventDefault();
+  const fb=document.getElementById('cfFeedback');
+  const name=document.getElementById('cfName').value.trim();
+  const email=document.getElementById('cfEmail').value.trim();
+  const assunto=document.getElementById('cfAssunto').value;
+  const msg=document.getElementById('cfMsg').value.trim();
+  if(!name||!email||!assunto||!msg){
+    fb.className='err';fb.textContent='⚠️ Preencha todos os campos obrigatórios.';return;
+  }
+  fb.className='ok';
+  fb.textContent=`✅ Mensagem recebida, ${name.split(' ')[0]}! Retornaremos em até 4 horas úteis.`;
+  e.target.reset();
+  showToast('📨 Mensagem enviada com sucesso!');
+  setTimeout(()=>{fb.className='';fb.textContent='';},6000);
+}
+
+/* ── TOAST ── */
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+/* ── LIVE FEED ── */
+(function(){
+  const events=[
+    {icon:'📦',city:'Araçatuba',msg:'Pedido RX-5102 entregue'},
+    {icon:'🚚',city:'Birigui',msg:'Pedido RX-5098 saiu para entrega'},
+    {icon:'✅',city:'Penápolis',msg:'Pedido RX-5094 confirmado'},
+    {icon:'🏍️',city:'Araçatuba',msg:'Entregador Carlos coletou RX-5103'},
+    {icon:'📦',city:'Andradina',msg:'Pedido RX-5090 entregue em 38 min'},
+    {icon:'🌙',city:'Birigui',msg:'Entrega noturna RX-5088 concluída'},
+    {icon:'⚡',city:'Araçatuba',msg:'Entrega expressa RX-5106 em 41 min'},
+    {icon:'✅',city:'Lins',msg:'Pedido RX-5085 entregue com foto'},
+    {icon:'🚚',city:'Penápolis',msg:'RX-5110 coletado, em rota'},
+    {icon:'📦',city:'Araçatuba',msg:'RX-5107 entregue com sucesso'},
+  ];
+  const track=document.getElementById('liveFeed');
+  if(!track)return;
+  const doubled=[...events,...events];
+  doubled.forEach(e=>{
+    const div=document.createElement('div');
+    div.className='live-item';
+    div.innerHTML=`<span class="live-item-dot"></span><span>${e.icon}</span><strong>${e.city}</strong><span>${e.msg}</span>`;
+    track.appendChild(div);
+  });
+})();
+
+(function(){
+  const tb=document.getElementById('topbar');
+  const nav=document.getElementById('nav');
+  if(!tb||!nav)return;
+  function update(){nav.style.top=tb.offsetHeight+'px';}
+  update();
+  window.addEventListener('resize',update);
+})();
+
+function submitDriver(e){
+  e.preventDefault();
+  const fb=document.getElementById('driverFeedback');
+  const name=document.getElementById('dfName').value.trim();
+  const tel=document.getElementById('dfTel').value.trim();
+  const cidade=document.getElementById('dfCidade').value;
+  const vei=document.getElementById('dfVeiculo').value;
+  if(!name||!tel||!cidade||!vei){return;}
+  fb.className='ok';
+  fb.textContent=`🎉 Cadastro recebido, ${name.split(' ')[0]}! Entraremos em contato via WhatsApp em até 24h.`;
+  e.target.reset();
+  showToast('🏍️ Cadastro de entregador enviado!');
+  setTimeout(()=>{fb.style.display='none';},7000);
+}
+
+(function(){
+  const extra=['cobertura','comparativo','entregador','blog'];
+  extra.forEach(id=>{
+    const lk=document.querySelector(`.nav-links a[href="#${id}"]`);
+    if(lk)lk.addEventListener('click',()=>mob.classList.remove('open'));
+  });
+})();
+</script>
 </body>
 </html>
